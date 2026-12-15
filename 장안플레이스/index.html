@@ -1,0 +1,3828 @@
+<!DOCTYPE html>
+
+
+
+
+
+<html lang="ko" class="dark">
+
+
+
+<head>
+
+
+
+    <meta charset="UTF-8">
+
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+    <title>장안플레이스 | Jangan Place - 장안대생 핫플 포털</title>
+
+
+
+    
+
+
+
+    <!-- Tailwind CSS CDN -->
+
+
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
+
+    <script>
+
+
+
+        tailwind.config = {
+
+
+
+            darkMode: 'class',
+
+
+
+            theme: {
+
+
+
+                extend: {
+
+
+
+                    colors: {
+
+
+
+                        brand: {
+
+
+
+                            dark: '#0B0F17',
+
+
+
+                            card: 'rgba(18, 24, 38, 0.75)',
+
+
+
+                            border: 'rgba(255, 255, 255, 0.1)',
+
+
+
+                            accent: '#6366f1',
+
+
+
+                            neonBlue: '#00f0ff',
+
+
+
+                            neonPurple: '#7000ff',
+
+
+
+                            neonPink: '#ff007f',
+
+
+
+                            neonGreen: '#00ff66'
+
+
+
+                        }
+
+
+
+                    },
+
+
+
+                    animation: {
+
+
+
+                        'pulse-glow': 'pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+
+
+
+                        'float': 'float 6s ease-in-out infinite',
+
+
+
+                        'marquee': 'marquee 25s linear infinite',
+
+
+
+                    },
+
+
+
+                    keyframes: {
+
+
+
+                        pulseGlow: {
+
+
+
+                            '0%, 100%': { opacity: 0.8, filter: 'drop-shadow(0 0 15px rgba(0,240,255,0.6))' },
+
+
+
+                            '50%': { opacity: 0.4, filter: 'drop-shadow(0 0 5px rgba(0,240,255,0.2))' }
+
+
+
+                        },
+
+
+
+                        float: {
+
+
+
+                            '0%, 100%': { transform: 'translateY(0px)' },
+
+
+
+                            '50%': { transform: 'translateY(-10px)' }
+
+
+
+                        },
+
+
+
+                        marquee: {
+
+
+
+                            '0%': { transform: 'translateX(0%)' },
+
+
+
+                            '100%': { transform: 'translateX(-50%)' }
+
+
+
+                        }
+
+
+
+                    }
+
+
+
+                }
+
+
+
+            }
+
+
+
+        }
+
+
+
+    </script>
+
+
+
+    
+
+
+
+    <!-- 저장된 테마를 페이지가 표시되기 전에 적용 -->
+
+    <script>
+
+        (function () {
+
+            let savedTheme = null; try { savedTheme = localStorage.getItem('janganplace-theme'); } catch (error) {}
+
+            document.documentElement.classList.toggle('dark', savedTheme !== 'light');
+
+        })();
+
+    </script>
+
+
+
+    <!-- 라이트모드 색상 보정 -->
+
+    <style>
+
+        html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important; }
+
+        html:not(.dark) .glass-panel,
+
+        html:not(.dark) .glass-card {
+
+            background: rgba(255,255,255,.9) !important;
+
+            border-color: rgba(148,163,184,.35) !important;
+
+            color: #1e293b !important;
+
+            box-shadow: 0 8px 24px rgba(15,23,42,.06);
+
+        }
+
+        html:not(.dark) .text-white { color: #1e293b !important; }
+
+        html:not(.dark) .text-gray-300 { color: #475569 !important; }
+
+        html:not(.dark) .text-gray-400,
+
+        html:not(.dark) .text-gray-500,
+
+        html:not(.dark) .text-gray-600 { color: #64748b !important; }
+
+        html:not(.dark) .bg-slate-950,
+
+        html:not(.dark) .bg-slate-950\/80,
+
+        html:not(.dark) .bg-slate-950\/70 { background-color: #e2e8f0 !important; }
+
+        html:not(.dark) .bg-slate-900 { background-color: #f1f5f9 !important; }
+
+        html:not(.dark) .border-white\/10,
+
+        html:not(.dark) .border-white\/15 { border-color: rgba(100,116,139,.25) !important; }
+
+        html:not(.dark) input { color: #1e293b !important; }
+
+        html:not(.dark) input::placeholder { color: #94a3b8 !important; }
+
+        html:not(.dark) #bookmarkDrawer { background: rgba(255,255,255,.98) !important; }
+
+        html:not(.dark) #mapDisplayArea { background-color: #e2e8f0 !important; }
+
+        #themeToggle { white-space: nowrap; }
+
+        #languageSelect { max-width: 112px; }
+
+        #languageSelect option { color: #0f172a; background: #ffffff; }
+
+        .review-trigger { margin-top: .9rem; width: 100%; justify-content: center; }
+
+        .review-modal-backdrop { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 1rem; background: rgba(2,6,23,.76); backdrop-filter: blur(8px); }
+
+        .review-modal-backdrop.is-open { display: flex; }
+
+        .review-modal-dialog { width: min(100%, 620px); max-height: min(90vh, 780px); display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgba(148,163,184,.3); border-radius: 1.25rem; background: #0f172a; color: #f8fafc; box-shadow: 0 24px 80px rgba(0,0,0,.4); }
+
+        .review-modal-scroll { overflow-y: auto; padding: 1.1rem; }
+
+        .detail-modal-dialog { width: min(100%, 760px); max-height: min(90vh, 820px); display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgba(148,163,184,.3); border-radius: 1.25rem; background: #0f172a; color: #f8fafc; box-shadow: 0 24px 80px rgba(0,0,0,.4); }
+
+        .detail-modal-scroll { overflow-y: auto; padding: 1.1rem; }
+
+        .detail-modal-dialog .detail-card-copy { width: 100% !important; max-width: none !important; margin: 0 !important; box-shadow: none !important; }
+
+        .detail-modal-dialog .detail-card-copy img { max-width: 100%; height: auto; object-fit: cover; }
+
+        .detail-modal-dialog .detail-card-copy button,
+
+        .detail-modal-dialog .detail-card-copy input,
+
+        .detail-modal-dialog .detail-card-copy select,
+
+        .detail-modal-dialog .detail-card-copy textarea { pointer-events: none; }
+
+        .detail-action-button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border: 1px solid rgba(34,211,238,.35); border-radius: .75rem; padding: .75rem 1rem; background: rgba(6,182,212,.12); color: #22d3ee; font-size: .8rem; font-weight: 700; transition: background .2s ease; }
+
+        .detail-action-button:hover { background: rgba(6,182,212,.22); }
+
+        html:not(.dark) .detail-modal-dialog { background: #fff; color: #1e293b; border-color: rgba(148,163,184,.45); }
+
+        html:not(.dark) .detail-modal-dialog .text-white { color: #1e293b !important; }
+
+        html:not(.dark) .detail-modal-dialog .text-gray-300 { color: #475569 !important; }
+
+        html:not(.dark) .detail-modal-dialog .text-gray-400,
+
+        html:not(.dark) .detail-modal-dialog .text-gray-500 { color: #64748b !important; }
+
+        .detail-trigger { margin-top: .9rem; width: 100%; justify-content: center; }
+
+        #placesGrid > * { cursor: pointer; }
+
+        #placesGrid > * button, #placesGrid > * a, #placesGrid > * input, #placesGrid > * select, #placesGrid > * textarea { cursor: auto; }
+
+        .review-modal-dialog input, .review-modal-dialog select, .review-modal-dialog textarea { width: 100%; border: 1px solid rgba(148,163,184,.35); border-radius: .65rem; padding: .7rem .8rem; background: rgba(15,23,42,.72); color: #f8fafc; font-size: .875rem; outline: none; }
+
+        .review-modal-dialog input:focus, .review-modal-dialog select:focus, .review-modal-dialog textarea:focus { border-color: #22d3ee; box-shadow: 0 0 0 2px rgba(34,211,238,.15); }
+
+        .review-modal-dialog textarea { min-height: 105px; resize: vertical; }
+
+        .review-modal-dialog input::placeholder, .review-modal-dialog textarea::placeholder { color: #94a3b8; }
+
+        html:not(.dark) .review-modal-dialog { background: #fff; color: #1e293b; border-color: rgba(148,163,184,.45); }
+
+        html:not(.dark) .review-modal-dialog input,
+
+        html:not(.dark) .review-modal-dialog select,
+
+        html:not(.dark) .review-modal-dialog textarea { background: #fff !important; color: #1e293b !important; border-color: rgba(100,116,139,.35) !important; }
+
+        html:not(.dark) .review-modal-dialog input::placeholder,
+
+        html:not(.dark) .review-modal-dialog textarea::placeholder { color: #94a3b8 !important; }
+
+        @media (max-width: 520px) { .review-modal-backdrop { padding: .5rem; } .review-modal-dialog, .detail-modal-dialog { max-height: 94vh; border-radius: 1rem; } .review-modal-scroll, .detail-modal-scroll { padding: .9rem; } }
+
+        @media (max-width: 520px) { #languageSelect { max-width: 88px; padding-left: .35rem; padding-right: .35rem; } }
+
+        .auth-modal-backdrop { position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center; padding: 1rem; background: rgba(2,6,23,.78); backdrop-filter: blur(8px); }
+
+        .auth-modal-backdrop.is-open { display: flex; }
+
+        .auth-modal-dialog { width: min(100%, 460px); max-height: min(90vh, 760px); overflow-y: auto; border: 1px solid rgba(148,163,184,.3); border-radius: 1.25rem; background: #0f172a; color: #f8fafc; box-shadow: 0 24px 80px rgba(0,0,0,.4); }
+
+        .auth-modal-dialog input { width: 100%; border: 1px solid rgba(148,163,184,.35); border-radius: .65rem; padding: .75rem .85rem; background: rgba(15,23,42,.72); color: #f8fafc; font-size: .875rem; outline: none; }
+
+        .auth-modal-dialog input:focus { border-color: #22d3ee; box-shadow: 0 0 0 2px rgba(34,211,238,.15); }
+
+        .auth-modal-dialog input::placeholder { color: #94a3b8; }
+
+        html:not(.dark) .auth-modal-dialog { background: #fff; color: #1e293b; border-color: rgba(148,163,184,.45); }
+
+        html:not(.dark) .auth-modal-dialog input { background: #fff !important; color: #1e293b !important; border-color: rgba(100,116,139,.35) !important; }
+
+        html:not(.dark) .auth-modal-dialog input::placeholder { color: #94a3b8 !important; }
+
+        @media (max-width: 520px) { .auth-modal-backdrop { padding: .5rem; } .auth-modal-dialog { max-height: 94vh; border-radius: 1rem; } }
+
+    </style>
+
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+
+    
+
+
+
+    <!-- Custom CSS Link -->
+
+
+
+    <link rel="stylesheet" href="janganplace.css">
+
+
+
+
+
+<style>
+
+#placesGrid > .suwon-place-card { min-width: 0; }
+
+html:not(.dark) #placesGrid > .suwon-place-card { background: rgba(255,255,255,.92) !important; border-color: rgba(148,163,184,.35) !important; }
+
+/* 맛집 가격 필터 전용 스타일 */
+#placesGrid > .food-price-filter-hidden { display: none !important; }
+.food-price-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .55rem; margin: .45rem 0 .75rem; font-size: .72rem; line-height: 1.45; }
+.food-price-meta .food-price-label { color: #fbbf24; font-weight: 800; }
+.food-price-meta .food-price-note { color: #94a3b8; font-size: .65rem; }
+.food-price-meta .food-price-source { color: #67e8f9; text-decoration: underline; text-underline-offset: 2px; font-size: .65rem; }
+html:not(.dark) .food-price-meta .food-price-note { color: #64748b; }
+html:not(.dark) .food-price-meta .food-price-source { color: #0e7490; }
+#foodPriceFilter { max-width: 180px; color: inherit; }
+html:not(.dark) #foodPriceFilter { background: #fff; border-color: rgba(100,116,139,.35); color: #1e293b; }
+</style>
+
+
+
+</head>
+
+
+
+<body class="min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-black">
+
+
+
+
+
+
+
+    <header class="sticky top-0 z-40 w-full glass-panel border-b border-white/10">
+
+
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+
+
+
+            <!-- Logo -->
+
+
+
+            <a href="#" class="flex items-center gap-3 group">
+
+
+
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-indigo-500 to-fuchsia-500 p-[2px] transition-transform duration-300 group-hover:scale-110">
+
+
+
+                    <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+
+
+
+                        <i class="fa-solid fa-bolt text-cyan-400 text-lg animate-pulse"></i>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+                <div>
+
+
+
+                    <span class="text-xl font-black tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-indigo-400">
+
+
+
+                        장안플레이스
+
+
+
+                    </span>
+
+
+
+                    <span class="text-[10px] block text-cyan-400/80 font-mono tracking-widest uppercase">JANGAN PLACE v2.0</span>
+
+
+
+                </div>
+
+
+
+            </a>
+
+
+
+
+
+
+
+            <!-- Quick Action & Stats -->
+
+
+
+            <div class="flex items-center gap-3 sm:gap-4">
+
+
+
+                <button id="themeToggle" type="button" onclick="toggleTheme()" aria-label="라이트모드로 전환" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold hover:bg-white/10 transition hover:border-cyan-400/50 flex items-center gap-2">
+
+                    <i id="themeToggleIcon" class="fa-solid fa-sun text-amber-400"></i>
+
+                    <span id="themeToggleText">라이트모드</span>
+
+                </button>
+
+
+
+                <div id="authArea" class="flex items-center gap-2">
+
+                    <button id="loginOpenButton" type="button" class="px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-semibold hover:bg-cyan-500/20 transition flex items-center gap-2">
+
+                        <i class="fa-solid fa-user"></i><span id="loginOpenButtonText">로그인</span>
+
+                    </button>
+
+                    <div id="loggedInArea" class="hidden items-center gap-2">
+
+                        <span id="loggedInName" class="hidden sm:inline max-w-28 truncate text-xs font-semibold text-cyan-300"></span>
+
+                        <button id="logoutButton" type="button" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold hover:bg-white/10 transition">로그아웃</button>
+
+                    </div>
+
+                </div>
+
+
+
+                <select id="languageSelect" aria-label="언어 선택" title="언어 선택"
+
+                        class="px-2.5 py-2 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold text-current hover:border-cyan-400/50 focus:outline-none focus:ring-2 focus:ring-cyan-400">
+
+                    <option value="ko">한국어</option>
+
+                    <option value="en">English</option>
+
+                </select>
+
+
+
+                <button onclick="toggleBookmarkDrawer()" class="relative px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold hover:bg-white/10 transition hover:border-cyan-400/50 flex items-center gap-2">
+
+
+
+                    <i class="fa-solid fa-bookmark text-amber-400"></i>
+
+
+
+                    <span>북마크</span>
+
+
+
+                    <span id="bookmarkCount" class="bg-cyan-500/20 text-cyan-300 px-1.5 py-0.5 rounded-full text-[10px] font-bold">0</span>
+
+
+
+                </button>
+
+
+
+                <a href="#mapSection" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-semibold hover:bg-cyan-500/20 transition">
+
+
+
+                    <i class="fa-solid fa-map-location-dot"></i> 지도 뷰
+
+
+
+                </a>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+    </header>
+
+
+
+
+
+
+
+    <section class="relative overflow-hidden py-12 lg:py-16">
+
+
+
+        <!-- Ambient Glowing Background Orbs -->
+
+
+
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-r from-cyan-600/20 via-fuchsia-600/20 to-indigo-600/20 blur-[120px] rounded-full pointer-events-none"></div>
+
+
+
+
+
+
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+
+
+            <div class="text-center max-w-3xl mx-auto">
+
+
+
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-bold mb-6 backdrop-blur-md">
+
+
+
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+
+
+
+                    🔥 장안대학교 상권·캠퍼스 라이프 포털
+
+
+
+                </div>
+
+
+
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-6">
+
+
+
+                    장안대생을 위한 <br class="hidden sm:block">
+
+
+
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-amber-300 neon-text-blue">
+
+
+
+                        리얼 핫플 가이드
+
+
+
+                    </span>
+
+
+
+                </h1>
+
+
+
+                <p class="text-gray-400 text-sm sm:text-base mb-8 max-w-xl mx-auto font-light">
+
+
+
+                    학교 앞 숨은 맛집부터 꿀공강 감성 카페, 신나는 놀거리까지! <br>선배들과 동기들이 실시간 추천하는 힙한 스팟 모음집.
+
+
+
+                </p>
+
+
+
+
+
+
+
+                <!-- Search Bar -->
+
+
+
+                <div class="relative max-w-xl mx-auto mb-10">
+
+
+
+                    <div class="relative glass-panel rounded-2xl p-1.5 flex items-center border-white/15 focus-within:border-cyan-400/80 transition-all shadow-2xl shadow-cyan-950/40">
+
+
+
+                        <i class="fa-solid fa-magnifying-glass text-gray-400 text-lg ml-4"></i>
+
+
+
+                        <input type="text" id="searchInput" placeholder="상호명, 키워드 검색 (예: 엽기떡볶이, 보배반점, 국밥, 햄버거)" 
+
+
+
+                               class="w-full bg-transparent px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none">
+
+
+
+                        <button id="clearSearchBtn" class="hidden text-gray-400 hover:text-white px-2 text-sm">
+
+
+
+                            <i class="fa-solid fa-xmark"></i>
+
+
+
+                        </button>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+
+
+
+
+            <!-- Live Vibe Ticker (Marquee) -->
+
+
+
+            <div class="glass-panel rounded-xl py-2.5 px-4 overflow-hidden border-white/10 flex items-center gap-4">
+
+
+
+                <span class="shrink-0 text-xs font-bold px-2.5 py-1 rounded bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/40">
+
+
+
+                    <i class="fa-solid fa-bolt text-amber-400 mr-1"></i> LIVE TICKER
+
+
+
+                </span>
+
+
+
+                <div class="overflow-hidden whitespace-nowrap w-full relative">
+
+
+
+                    <div class="inline-block animate-marquee text-xs text-gray-300 font-medium">
+
+
+
+                        <span class="mx-4">🍜 [중식] 진한 불향 짬뽕이 일품! 보배반점 봉담점</span>
+
+
+
+                        <span class="mx-4">🌶️ [떡볶이] 스트레스 날리는 매운맛 동대문 엽기떡볶이</span>
+
+
+
+                        <span class="mx-4">🍔 [햄버거] 프리미엄 수제버거 맛집 왓더버거</span>
+
+
+
+                        <span class="mx-4">🍲 [국밥] 든든한 진국 육수 만복돼지국밥</span>
+
+
+
+                        <span class="mx-4">🔥 [마라탕] 장안대생 마라 혈중 농도 채워주는 탕화쿵푸</span>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+    </section>
+
+
+
+
+
+
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-grow">
+
+
+
+        
+
+
+
+        <!-- Category Filter Tabs -->
+
+
+
+        <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar" id="categoryContainer">
+
+
+
+            <!-- JavaScript rendering categories dynamically -->
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- Filter Utility Options -->
+
+
+
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6 text-xs text-gray-400">
+
+
+
+            <div class="flex items-center gap-2">
+
+
+
+                <span>총 <strong id="placeCount" class="text-cyan-400 font-bold">0</strong>개의 핫플레이스</span>
+
+
+
+            </div>
+
+
+
+            <div class="flex items-center gap-3 flex-wrap justify-end">
+                <div class="flex items-center gap-2 shrink-0">
+                    <i class="fa-solid fa-won-sign text-amber-400" aria-hidden="true"></i>
+                    <label for="foodPriceFilter" class="font-semibold text-gray-400">맛집 가격</label>
+                    <select id="foodPriceFilter" aria-label="맛집 대표 메뉴 가격별 필터" title="맛집 대표 메뉴의 공개 가격 기준입니다. 메뉴의 인분과 세트 구성이 다를 수 있습니다."
+                            class="px-2.5 py-2 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold text-current hover:border-cyan-400/50 focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                        <option value="all">전체 가격</option>
+                        <option value="under-10000">1만원 미만</option>
+                        <option value="10000-20000">1만원 이상 ~ 2만원 미만</option>
+                        <option value="20000-30000">2만원 이상 ~ 3만원 미만</option>
+                        <option value="over-30000">3만원 이상</option>
+                    </select>
+                </div>
+                <span class="text-gray-700">|</span>
+                <button id="sortRatingBtn" class="hover:text-cyan-400 transition flex items-center gap-1 font-medium">
+
+
+
+                    <i class="fa-solid fa-star text-amber-400"></i> 별점순
+
+
+
+                </button>
+
+
+
+                <span class="text-gray-700">|</span>
+
+
+
+                <button id="sortLikeBtn" class="hover:text-cyan-400 transition flex items-center gap-1 font-medium">
+
+
+
+                    <i class="fa-solid fa-heart text-fuchsia-400"></i> 좋아요순
+
+
+
+                </button>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <div id="placesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+
+
+            <!-- Dynamic Cards Populated Here -->
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- Empty State Container -->
+
+
+
+        <div id="emptyState" class="hidden text-center py-16 glass-card rounded-2xl my-6">
+
+
+
+            <i class="fa-solid fa-compass-slash text-4xl text-gray-600 mb-3"></i>
+
+
+
+            <h3 class="text-lg font-bold text-gray-300">검색 결과가 없습니다</h3>
+
+
+
+            <p class="text-gray-500 text-xs mt-1">다른 키워드나 카테고리를 선택해 보세요!</p>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <section id="mapSection" class="mt-16 pt-12 border-t border-white/10">
+
+
+
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6">
+
+
+
+                <div>
+
+
+
+                    <h2 class="text-2xl font-black text-white flex items-center gap-2">
+
+
+
+                        <i class="fa-solid fa-map-location-dot text-cyan-400"></i> 장안대 주변 핫플 지도
+
+
+
+                    </h2>
+
+
+
+                    <p class="text-xs text-gray-400 mt-1">마커를 클릭하면 원하는 장소의 상세 네이버 지도 길찾기로 연결됩니다.</p>
+
+
+
+                </div>
+
+
+
+                <div class="flex items-center gap-2 text-xs">
+
+
+
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
+
+
+
+                        <i class="fa-solid fa-graduation-cap"></i> 장안대학교 중심
+
+
+
+                    </span>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+
+
+
+
+            <!-- Map View Container -->
+
+
+
+            <div class="glass-panel rounded-2xl overflow-hidden border border-white/15 relative h-[450px] flex flex-col md:flex-row">
+
+
+
+                <!-- Interactive Spots Sidebar -->
+
+
+
+                <div class="w-full md:w-80 bg-slate-950/80 border-b md:border-b-0 md:border-r border-white/10 p-4 overflow-y-auto max-h-48 md:max-h-full">
+
+
+
+                    <h3 class="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-3">quick location list</h3>
+
+
+
+                    <div id="mapSidebarList" class="space-y-2">
+
+
+
+                        <!-- Populated by JS -->
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+
+
+
+
+                <!-- Simulated Interactive Map Viewer -->
+
+
+
+                <div class="relative flex-grow bg-slate-900 overflow-hidden flex items-center justify-center group" id="mapDisplayArea">
+
+
+
+                    <!-- Map Graphic Background Simulation -->
+
+
+
+                    <div class="absolute inset-0 opacity-40 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px]"></div>
+
+
+
+                    
+
+
+
+                    <div class="relative z-10 text-center p-6 max-w-md backdrop-blur-md bg-slate-950/70 rounded-2xl border border-white/10 shadow-2xl">
+
+
+
+                        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-gradient-to-tr from-cyan-500 to-fuchsia-500 p-[2px] shadow-lg shadow-cyan-500/30">
+
+
+
+                            <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
+
+
+
+                                <i class="fa-solid fa-location-dot text-2xl text-cyan-400 animate-bounce"></i>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                        <h4 id="mapPreviewTitle" class="text-lg font-bold text-white mb-1">장안대학교 정문 중심가</h4>
+
+
+
+                        <p id="mapPreviewDesc" class="text-xs text-gray-400 mb-4">경기도 화성시 봉담읍 삼천병마로 1182 (장안대학교)</p>
+
+
+
+                        <a id="mapPreviewBtn" href="https://map.naver.com/v5/search/%EC%9E%A5%EC%95%88%EB%8C%80%ED%95%99%EA%B5%90" target="_blank" 
+
+
+
+                           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 text-white text-xs font-bold shadow-lg shadow-green-500/20 hover:scale-105 transition">
+
+
+
+                            <i class="fa-solid fa-paper-plane"></i> 네이버 지도로 열기
+
+
+
+                        </a>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+        </section>
+
+
+
+
+
+
+
+<!-- 수원역 주변 실제 업체: 기존 카테고리 필터에 맞춰 삽입 -->
+
+<template id="suwonVerifiedPlacesTemplate">
+
+
+
+
+
+<article class="suwon-place-card glass-panel rounded-2xl border border-white/10 p-5 flex flex-col gap-3 hover:-translate-y-1 hover:border-cyan-400/40 transition duration-200"
+
+ data-integrated-suwon="true" data-place-id="suwon-bantianyao" data-place-name="반티엔야오 카오위 수원점" data-category="맛집" data-category-en="Restaurants" data-subcategory="중식 · 카오위">
+
+ <div class="flex items-center justify-between gap-2">
+
+  <span class="text-[11px] font-bold rounded-full px-3 py-1 bg-cyan-500/10 text-cyan-300 border border-cyan-500/20" data-ko="중식 · 카오위" data-en="Chinese · Kaoyu">중식 · 카오위</span>
+
+  <span class="text-[10px] text-gray-500" data-ko="수원역 주변" data-en="Near Suwon Station">수원역 주변</span>
+
+ </div>
+
+ <h3 class="place-name text-lg font-black text-white leading-snug" data-ko="반티엔야오 카오위 수원점" data-en="Bantianyao Kaoyu · Suwon">반티엔야오 카오위 수원점</h3>
+
+ <p class="text-sm text-gray-300 leading-relaxed" data-ko="중국식 생선 요리 카오위를 전문으로 하는 식당." data-en="A Chinese restaurant specializing in kaoyu, a spicy grilled fish dish.">중국식 생선 요리 카오위를 전문으로 하는 식당.</p>
+
+ <div class="pt-2 border-t border-white/10">
+
+  <p class="text-[10px] text-gray-500 font-semibold mb-1" data-ko="주소" data-en="Address">주소</p>
+
+  <p class="text-xs text-gray-400 leading-relaxed" data-ko="경기도 수원시 팔달구 덕영대로 925, 1층" data-en="1F, 925 Deogyeong-daero, Paldal-gu, Suwon-si, Gyeonggi-do, South Korea">경기도 수원시 팔달구 덕영대로 925, 1층</p>
+
+ </div>
+
+ <div class="flex flex-wrap gap-2 mt-auto pt-1">
+
+  <a class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 hover:bg-emerald-500/20 transition" href="https://map.naver.com/p/search/%EB%B0%98%ED%8B%B0%EC%97%94%EC%95%BC%EC%98%A4%20%EC%B9%B4%EC%98%A4%EC%9C%84%20%EC%88%98%EC%9B%90%EC%A0%90%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%EB%8D%95%EC%98%81%EB%8C%80%EB%A1%9C%20925%2C%201%EC%B8%B5" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-map-location-dot"></i><span data-ko="네이버 지도" data-en="Naver Maps">네이버 지도</span></a>
+
+  <a class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold bg-blue-500/10 text-blue-300 border border-blue-500/25 hover:bg-blue-500/20 transition" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%B0%98%ED%8B%B0%EC%97%94%EC%95%BC%EC%98%A4%20%EC%B9%B4%EC%98%A4%EC%9C%84%20%EC%88%98%EC%9B%90%EC%A0%90%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%EB%8D%95%EC%98%81%EB%8C%80%EB%A1%9C%20925%2C%201%EC%B8%B5" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-google"></i><span data-ko="구글 지도" data-en="Google Maps">구글 지도</span></a>
+
+ </div>
+
+</article>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<article class="suwon-place-card glass-panel rounded-2xl border border-white/10 p-5 flex flex-col gap-3 hover:-translate-y-1 hover:border-cyan-400/40 transition duration-200"
+
+ data-integrated-suwon="true" data-place-id="suwon-midang" data-place-name="미분당 수원역점" data-category="맛집" data-category-en="Restaurants" data-subcategory="베트남 음식 · 쌀국수">
+
+ <div class="flex items-center justify-between gap-2">
+
+  <span class="text-[11px] font-bold rounded-full px-3 py-1 bg-cyan-500/10 text-cyan-300 border border-cyan-500/20" data-ko="베트남 음식 · 쌀국수" data-en="Vietnamese · Pho">베트남 음식 · 쌀국수</span>
+
+  <span class="text-[10px] text-gray-500" data-ko="수원역 주변" data-en="Near Suwon Station">수원역 주변</span>
+
+ </div>
+
+ <h3 class="place-name text-lg font-black text-white leading-snug" data-ko="미분당 수원역점" data-en="Mibundang · Suwon Station">미분당 수원역점</h3>
+
+ <p class="text-sm text-gray-300 leading-relaxed" data-ko="쌀국수 메뉴를 즐길 수 있는 베트남 음식점." data-en="A Vietnamese restaurant serving pho near Suwon Station.">쌀국수 메뉴를 즐길 수 있는 베트남 음식점.</p>
+
+ <div class="pt-2 border-t border-white/10">
+
+  <p class="text-[10px] text-gray-500 font-semibold mb-1" data-ko="주소" data-en="Address">주소</p>
+
+  <p class="text-xs text-gray-400 leading-relaxed" data-ko="경기도 수원시 팔달구 덕영대로 905" data-en="905 Deogyeong-daero, Paldal-gu, Suwon-si, Gyeonggi-do, South Korea">경기도 수원시 팔달구 덕영대로 905</p>
+
+ </div>
+
+ <div class="flex flex-wrap gap-2 mt-auto pt-1">
+
+  <a class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 hover:bg-emerald-500/20 transition" href="https://map.naver.com/p/search/%EB%AF%B8%EB%B6%84%EB%8B%B9%20%EC%88%98%EC%9B%90%EC%97%AD%EC%A0%90%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%EB%8D%95%EC%98%81%EB%8C%80%EB%A1%9C%20905" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-map-location-dot"></i><span data-ko="네이버 지도" data-en="Naver Maps">네이버 지도</span></a>
+
+  <a class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold bg-blue-500/10 text-blue-300 border border-blue-500/25 hover:bg-blue-500/20 transition" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%AF%B8%EB%B6%84%EB%8B%B9%20%EC%88%98%EC%9B%90%EC%97%AD%EC%A0%90%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%EB%8D%95%EC%98%81%EB%8C%80%EB%A1%9C%20905" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-google"></i><span data-ko="구글 지도" data-en="Google Maps">구글 지도</span></a>
+
+ </div>
+
+</article>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<article class="suwon-place-card glass-panel rounded-2xl border border-white/10 p-5 flex flex-col gap-3 hover:-translate-y-1 hover:border-cyan-400/40 transition duration-200"
+
+ data-integrated-suwon="true" data-place-id="suwon-jeongjiyoung-cafe" data-place-name="정지영커피로스터즈 AK플라자수원점" data-category="카페" data-category-en="Cafes" data-subcategory="카페 · 로스터리">
+
+ <div class="flex items-center justify-between gap-2">
+
+  <span class="text-[11px] font-bold rounded-full px-3 py-1 bg-cyan-500/10 text-cyan-300 border border-cyan-500/20" data-ko="카페 · 로스터리" data-en="Cafe · Roastery">카페 · 로스터리</span>
+
+  <span class="text-[10px] text-gray-500" data-ko="수원역 주변" data-en="Near Suwon Station">수원역 주변</span>
+
+ </div>
+
+ <h3 class="place-name text-lg font-black text-white leading-snug" data-ko="정지영커피로스터즈 AK플라자수원점" data-en="Jeong Jiyoung Coffee Roasters · AK Plaza">정지영커피로스터즈 AK플라자수원점</h3>
+
+ <p class="text-sm text-gray-300 leading-relaxed" data-ko="AK플라자 수원점 3층에 있는 커피 전문점." data-en="A coffee shop on the 3rd floor of AK Plaza Suwon.">AK플라자 수원점 3층에 있는 커피 전문점.</p>
+
+ <div class="pt-2 border-t border-white/10">
+
+  <p class="text-[10px] text-gray-500 font-semibold mb-1" data-ko="주소" data-en="Address">주소</p>
+
+  <p class="text-xs text-gray-400 leading-relaxed" data-ko="경기도 수원시 팔달구 덕영대로 924, AK플라자 3층" data-en="3F, AK Plaza Suwon, 924 Deogyeong-daero, Paldal-gu, Suwon-si, Gyeonggi-do, South Korea">경기도 수원시 팔달구 덕영대로 924, AK플라자 3층</p>
+
+ </div>
+
+ <div class="flex flex-wrap gap-2 mt-auto pt-1">
+
+  <a class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 hover:bg-emerald-500/20 transition" href="https://map.naver.com/p/search/%EC%A0%95%EC%A7%80%EC%98%81%EC%BB%A4%ED%94%BC%EB%A1%9C%EC%8A%A4%ED%84%B0%EC%A6%88%20AK%ED%94%8C%EB%9D%BC%EC%9E%90%EC%88%98%EC%9B%90%EC%A0%90%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%EB%8D%95%EC%98%81%EB%8C%80%EB%A1%9C%20924%2C%20AK%ED%94%8C%EB%9D%BC%EC%9E%90%203%EC%B8%B5" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-map-location-dot"></i><span data-ko="네이버 지도" data-en="Naver Maps">네이버 지도</span></a>
+
+  <a class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold bg-blue-500/10 text-blue-300 border border-blue-500/25 hover:bg-blue-500/20 transition" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%A0%95%EC%A7%80%EC%98%81%EC%BB%A4%ED%94%BC%EB%A1%9C%EC%8A%A4%ED%84%B0%EC%A6%88%20AK%ED%94%8C%EB%9D%BC%EC%9E%90%EC%88%98%EC%9B%90%EC%A0%90%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%EB%8D%95%EC%98%81%EB%8C%80%EB%A1%9C%20924%2C%20AK%ED%94%8C%EB%9D%BC%EC%9E%90%203%EC%B8%B5" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-google"></i><span data-ko="구글 지도" data-en="Google Maps">구글 지도</span></a>
+
+ </div>
+
+</article>
+
+<article class="suwon-place-card glass-panel rounded-2xl border border-white/10 p-5 flex flex-col gap-3 hover:-translate-y-1 hover:border-cyan-400/40 transition duration-200"
+
+ data-integrated-suwon="true" data-place-id="suwon-tteogidabang" data-place-name="떠기다방 수원역로데오점" data-category="카페" data-category-en="Cafes" data-subcategory="카페 · 떡 디저트">
+
+ <div class="flex items-center justify-between gap-2">
+
+  <span class="text-[11px] font-bold rounded-full px-3 py-1 bg-cyan-500/10 text-cyan-300 border border-cyan-500/20" data-ko="카페 · 떡 디저트" data-en="Cafe · Rice-cake desserts">카페 · 떡 디저트</span>
+
+  <span class="text-[10px] text-gray-500" data-ko="수원역 주변" data-en="Near Suwon Station">수원역 주변</span>
+
+ </div>
+
+ <h3 class="place-name text-lg font-black text-white leading-snug" data-ko="떠기다방 수원역로데오점" data-en="Tteogi Cafe · Suwon Station Rodeo">떠기다방 수원역로데오점</h3>
+
+ <p class="text-sm text-gray-300 leading-relaxed" data-ko="커피와 떡 디저트를 함께 판매하는 수원역 로데오거리 인근 카페." data-en="A cafe near Suwon Station Rodeo Street serving coffee and rice-cake desserts.">커피와 떡 디저트를 함께 판매하는 수원역 로데오거리 인근 카페.</p>
+
+ <div class="pt-2 border-t border-white/10">
+
+  <p class="text-[10px] text-gray-500 font-semibold mb-1" data-ko="주소" data-en="Address">주소</p>
+
+  <p class="text-xs text-gray-400 leading-relaxed" data-ko="경기도 수원시 팔달구 덕영대로 905, 1층 110호" data-en="Unit 110, 1F, 905 Deogyeong-daero, Paldal-gu, Suwon-si, Gyeonggi-do, South Korea">경기도 수원시 팔달구 덕영대로 905, 1층 110호</p>
+
+ </div>
+
+ <div class="flex flex-wrap gap-2 mt-auto pt-1">
+
+  <a class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 hover:bg-emerald-500/20 transition" href="https://map.naver.com/p/search/%EB%96%A0%EA%B8%B0%EB%8B%A4%EB%B0%A9%20%EC%88%98%EC%9B%90%EC%97%AD%EB%A1%9C%EB%8D%B0%EC%98%A4%EC%A0%90%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%EB%8D%95%EC%98%81%EB%8C%80%EB%A1%9C%20905%2C%201%EC%B8%B5%20110%ED%98%B8" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-map-location-dot"></i><span data-ko="네이버 지도" data-en="Naver Maps">네이버 지도</span></a>
+
+  <a class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold bg-blue-500/10 text-blue-300 border border-blue-500/25 hover:bg-blue-500/20 transition" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%96%A0%EA%B8%B0%EB%8B%A4%EB%B0%A9%20%EC%88%98%EC%9B%90%EC%97%AD%EB%A1%9C%EB%8D%B0%EC%98%A4%EC%A0%90%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%EB%8D%95%EC%98%81%EB%8C%80%EB%A1%9C%20905%2C%201%EC%B8%B5%20110%ED%98%B8" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-google"></i><span data-ko="구글 지도" data-en="Google Maps">구글 지도</span></a>
+
+ </div>
+
+</article>
+
+<article class="suwon-place-card glass-panel rounded-2xl border border-white/10 p-5 flex flex-col gap-3 hover:-translate-y-1 hover:border-cyan-400/40 transition duration-200"
+
+ data-integrated-suwon="true" data-place-id="suwon-honglad-cafe" data-place-name="홍라드 3호점 (수원역점)" data-category="카페" data-category-en="Cafes" data-subcategory="카페 · 디저트">
+
+ <div class="flex items-center justify-between gap-2">
+
+  <span class="text-[11px] font-bold rounded-full px-3 py-1 bg-cyan-500/10 text-cyan-300 border border-cyan-500/20" data-ko="카페 · 디저트" data-en="Cafe · Desserts">카페 · 디저트</span>
+
+  <span class="text-[10px] text-gray-500" data-ko="수원역 주변" data-en="Near Suwon Station">수원역 주변</span>
+
+ </div>
+
+ <h3 class="place-name text-lg font-black text-white leading-snug" data-ko="홍라드 3호점 (수원역점)" data-en="Honglad 3rd Branch · Suwon Station">홍라드 3호점 (수원역점)</h3>
+
+ <p class="text-sm text-gray-300 leading-relaxed" data-ko="수원역 인근 매산로2가에 있는 디저트 카페." data-en="A dessert cafe near Suwon Station in Maesanno 2-ga.">수원역 인근 매산로2가에 있는 디저트 카페.</p>
+
+ <div class="pt-2 border-t border-white/10">
+
+  <p class="text-[10px] text-gray-500 font-semibold mb-1" data-ko="주소" data-en="Address">주소</p>
+
+  <p class="text-xs text-gray-400 leading-relaxed" data-ko="경기도 수원시 팔달구 매산로2가 4-12, 2층" data-en="2F, 4-12 Maesanno 2-ga, Paldal-gu, Suwon-si, Gyeonggi-do, South Korea">경기도 수원시 팔달구 매산로2가 4-12, 2층</p>
+
+ </div>
+
+ <div class="flex flex-wrap gap-2 mt-auto pt-1">
+
+  <a class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 hover:bg-emerald-500/20 transition" href="https://map.naver.com/p/search/%ED%99%8D%EB%9D%BC%EB%93%9C%203%ED%98%B8%EC%A0%90%20%28%EC%88%98%EC%9B%90%EC%97%AD%EC%A0%90%29%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%EB%A7%A4%EC%82%B0%EB%A1%9C2%EA%B0%80%204-12%2C%202%EC%B8%B5" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-map-location-dot"></i><span data-ko="네이버 지도" data-en="Naver Maps">네이버 지도</span></a>
+
+  <a class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold bg-blue-500/10 text-blue-300 border border-blue-500/25 hover:bg-blue-500/20 transition" href="https://www.google.com/maps/search/?api=1&amp;query=%ED%99%8D%EB%9D%BC%EB%93%9C%203%ED%98%B8%EC%A0%90%20%28%EC%88%98%EC%9B%90%EC%97%AD%EC%A0%90%29%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%EB%A7%A4%EC%82%B0%EB%A1%9C2%EA%B0%80%204-12%2C%202%EC%B8%B5" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-google"></i><span data-ko="구글 지도" data-en="Google Maps">구글 지도</span></a>
+
+ </div>
+
+</article>
+
+<article class="suwon-place-card glass-panel rounded-2xl border border-white/10 p-5 flex flex-col gap-3 hover:-translate-y-1 hover:border-cyan-400/40 transition duration-200"
+
+ data-integrated-suwon="true" data-place-id="suwon-daily-bakery" data-place-name="일상엔 베이커리카페" data-category="카페" data-category-en="Cafes" data-subcategory="카페 · 베이커리">
+
+ <div class="flex items-center justify-between gap-2">
+
+  <span class="text-[11px] font-bold rounded-full px-3 py-1 bg-cyan-500/10 text-cyan-300 border border-cyan-500/20" data-ko="카페 · 베이커리" data-en="Cafe · Bakery">카페 · 베이커리</span>
+
+  <span class="text-[10px] text-gray-500" data-ko="수원역 주변" data-en="Near Suwon Station">수원역 주변</span>
+
+ </div>
+
+ <h3 class="place-name text-lg font-black text-white leading-snug" data-ko="일상엔 베이커리카페" data-en="Daily Bakery Cafe">일상엔 베이커리카페</h3>
+
+ <p class="text-sm text-gray-300 leading-relaxed" data-ko="커피와 베이커리 메뉴를 함께 즐길 수 있는 베이커리 카페." data-en="A bakery cafe serving coffee and baked goods.">커피와 베이커리 메뉴를 함께 즐길 수 있는 베이커리 카페.</p>
+
+ <div class="pt-2 border-t border-white/10">
+
+  <p class="text-[10px] text-gray-500 font-semibold mb-1" data-ko="주소" data-en="Address">주소</p>
+
+  <p class="text-xs text-gray-400 leading-relaxed" data-ko="경기도 수원시 팔달구 매산로3가 128-12" data-en="128-12 Maesanno 3-ga, Paldal-gu, Suwon-si, Gyeonggi-do, South Korea">경기도 수원시 팔달구 매산로3가 128-12</p>
+
+ </div>
+
+ <div class="flex flex-wrap gap-2 mt-auto pt-1">
+
+  <a class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 hover:bg-emerald-500/20 transition" href="https://map.naver.com/p/search/%EC%9D%BC%EC%83%81%EC%97%94%20%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC%EC%B9%B4%ED%8E%98%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%EB%A7%A4%EC%82%B0%EB%A1%9C3%EA%B0%80%20128-12" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-map-location-dot"></i><span data-ko="네이버 지도" data-en="Naver Maps">네이버 지도</span></a>
+
+  <a class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold bg-blue-500/10 text-blue-300 border border-blue-500/25 hover:bg-blue-500/20 transition" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%9D%BC%EC%83%81%EC%97%94%20%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC%EC%B9%B4%ED%8E%98%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%EB%A7%A4%EC%82%B0%EB%A1%9C3%EA%B0%80%20128-12" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-google"></i><span data-ko="구글 지도" data-en="Google Maps">구글 지도</span></a>
+
+ </div>
+
+</article>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<article class="suwon-place-card glass-panel rounded-2xl border border-white/10 p-5 flex flex-col gap-3 hover:-translate-y-1 hover:border-cyan-400/40 transition duration-200"
+ data-integrated-suwon="true" data-place-id="suwon-star-five-pc" data-place-name="스타파이브PC 화성봉담점" data-category="놀거리/술집" data-category-en="Things to do / Pubs" data-subcategory="PC방">
+ <div class="flex items-center justify-between gap-2">
+  <span class="text-[11px] font-bold rounded-full px-3 py-1 bg-cyan-500/10 text-cyan-300 border border-cyan-500/20" data-ko="PC방" data-en="PC gaming cafe">PC방</span>
+  <span class="text-[10px] text-gray-500" data-ko="봉담읍 주변" data-en="Near Bongdam-eup">봉담읍 주변</span>
+ </div>
+ <h3 class="place-name text-lg font-black text-white leading-snug" data-ko="스타파이브PC 화성봉담점" data-en="Star Five PC · Hwaseong Bongdam">스타파이브PC 화성봉담점</h3>
+ <p class="text-sm text-gray-300 leading-relaxed" data-ko="PC 게임과 온라인 이용을 할 수 있는 봉담읍 PC방." data-en="A PC gaming cafe in Bongdam-eup for PC games and online use.">PC 게임과 온라인 이용을 할 수 있는 봉담읍 PC방.</p>
+ <div class="pt-2 border-t border-white/10">
+  <p class="text-[10px] text-gray-500 font-semibold mb-1" data-ko="주소" data-en="Address">주소</p>
+  <p class="text-xs text-gray-400 leading-relaxed" data-ko="경기도 화성시 효행구 봉담읍 샘마을길 12, 브릭스퀘어 3층 301~303호" data-en="3F, Rooms 301–303, Bricksquare, 12 Saemmaeul-gil, Bongdam-eup, Hwaseong-si, Gyeonggi-do, South Korea">경기도 화성시 효행구 봉담읍 샘마을길 12, 브릭스퀘어 3층 301~303호</p>
+ </div>
+ <div class="flex flex-wrap gap-2 mt-auto pt-1">
+  <a class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 hover:bg-emerald-500/20 transition" href="https://map.naver.com/p/search/%EC%8A%A4%ED%83%80%ED%8C%8C%EC%9D%B4%EB%B8%8CPC%20%ED%99%94%EC%84%B1%EB%B4%89%EB%8B%B4%EC%A0%90%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%99%94%EC%84%B1%EC%8B%9C%20%ED%9A%A8%ED%96%89%EA%B5%AC%20%EB%B4%89%EB%8B%B4%EC%9D%8D%20%EC%83%98%EB%A7%88%EC%9D%84%EA%B8%B8%2012%2C%20%EB%B8%8C%EB%A6%AD%EC%8A%A4%ED%80%98%EC%96%B4%203%EC%B8%B5%20301~303%ED%98%B8" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-map-location-dot"></i><span data-ko="네이버 지도" data-en="Naver Maps">네이버 지도</span></a>
+  <a class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold bg-blue-500/10 text-blue-300 border border-blue-500/25 hover:bg-blue-500/20 transition" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%8A%A4%ED%83%80%ED%8C%8C%EC%9D%B4%EB%B8%8CPC%20%ED%99%94%EC%84%B1%EB%B4%89%EB%8B%B4%EC%A0%90%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%99%94%EC%84%B1%EC%8B%9C%20%ED%9A%A8%ED%96%89%EA%B5%AC%20%EB%B4%89%EB%8B%B4%EC%9D%8D%20%EC%83%98%EB%A7%88%EC%9D%84%EA%B8%B8%2012%2C%20%EB%B8%8C%EB%A6%AD%EC%8A%A4%ED%80%98%EC%96%B4%203%EC%B8%B5%20301~303%ED%98%B8" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-google"></i><span data-ko="구글 지도" data-en="Google Maps">구글 지도</span></a>
+ </div>
+</article>
+
+<article class="suwon-place-card glass-panel rounded-2xl border border-white/10 p-5 flex flex-col gap-3 hover:-translate-y-1 hover:border-cyan-400/40 transition duration-200"
+ data-integrated-suwon="true" data-place-id="suwon-warrl-mansion" data-place-name="와르르맨숀 수원역점" data-category="놀거리/술집" data-category-en="Things to do / Pubs" data-subcategory="요리주점">
+ <div class="flex items-center justify-between gap-2">
+  <span class="text-[11px] font-bold rounded-full px-3 py-1 bg-cyan-500/10 text-cyan-300 border border-cyan-500/20" data-ko="요리주점" data-en="Korean pub">요리주점</span>
+  <span class="text-[10px] text-gray-500" data-ko="수원역 주변" data-en="Near Suwon Station">수원역 주변</span>
+ </div>
+ <h3 class="place-name text-lg font-black text-white leading-snug" data-ko="와르르맨숀 수원역점" data-en="Warrl Mansion · Suwon Station">와르르맨숀 수원역점</h3>
+ <p class="text-sm text-gray-300 leading-relaxed" data-ko="전골과 육전, 튀김 등 다양한 안주를 즐길 수 있는 수원역 요리주점." data-en="A Korean pub near Suwon Station serving hot pots, beef pancakes, and fried dishes.">전골과 육전, 튀김 등 다양한 안주를 즐길 수 있는 수원역 요리주점.</p>
+ <div class="pt-2 border-t border-white/10">
+  <p class="text-[10px] text-gray-500 font-semibold mb-1" data-ko="주소" data-en="Address">주소</p>
+  <p class="text-xs text-gray-400 leading-relaxed" data-ko="경기도 수원시 팔달구 향교로 19, 2층" data-en="2F, 19 Hyanggyo-ro, Paldal-gu, Suwon-si, Gyeonggi-do, South Korea">경기도 수원시 팔달구 향교로 19, 2층</p>
+ </div>
+ <div class="flex flex-wrap gap-2 mt-auto pt-1">
+  <a class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 hover:bg-emerald-500/20 transition" href="https://map.naver.com/p/search/%EC%99%80%EB%A5%B4%EB%A5%B4%EB%A7%A8%EC%88%80%20%EC%88%98%EC%9B%90%EC%97%AD%EC%A0%90%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%ED%96%A5%EA%B5%90%EB%A1%9C%2019%2C%202%EC%B8%B5" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-map-location-dot"></i><span data-ko="네이버 지도" data-en="Naver Maps">네이버 지도</span></a>
+  <a class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold bg-blue-500/10 text-blue-300 border border-blue-500/25 hover:bg-blue-500/20 transition" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%99%80%EB%A5%B4%EB%A5%B4%EB%A7%A8%EC%88%80%20%EC%88%98%EC%9B%90%EC%97%AD%EC%A0%90%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%ED%96%A5%EA%B5%90%EB%A1%9C%2019%2C%202%EC%B8%B5" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-google"></i><span data-ko="구글 지도" data-en="Google Maps">구글 지도</span></a>
+ </div>
+</article>
+
+<article class="suwon-place-card glass-panel rounded-2xl border border-white/10 p-5 flex flex-col gap-3 hover:-translate-y-1 hover:border-cyan-400/40 transition duration-200"
+ data-integrated-suwon="true" data-place-id="suwon-manseokjip" data-place-name="만석집 수원역점" data-category="놀거리/술집" data-category-en="Things to do / Pubs" data-subcategory="룸술집 · 요리주점">
+ <div class="flex items-center justify-between gap-2">
+  <span class="text-[11px] font-bold rounded-full px-3 py-1 bg-cyan-500/10 text-cyan-300 border border-cyan-500/20" data-ko="룸술집 · 요리주점" data-en="Private-room pub">룸술집 · 요리주점</span>
+  <span class="text-[10px] text-gray-500" data-ko="수원역 주변" data-en="Near Suwon Station">수원역 주변</span>
+ </div>
+ <h3 class="place-name text-lg font-black text-white leading-snug" data-ko="만석집 수원역점" data-en="Manseokjip · Suwon Station">만석집 수원역점</h3>
+ <p class="text-sm text-gray-300 leading-relaxed" data-ko="전골과 구이 메뉴를 즐길 수 있고 룸 좌석이 있는 수원역 요리주점." data-en="A Korean pub near Suwon Station with private rooms, hot pots, and grilled dishes.">전골과 구이 메뉴를 즐길 수 있고 룸 좌석이 있는 수원역 요리주점.</p>
+ <div class="pt-2 border-t border-white/10">
+  <p class="text-[10px] text-gray-500 font-semibold mb-1" data-ko="주소" data-en="Address">주소</p>
+  <p class="text-xs text-gray-400 leading-relaxed" data-ko="경기도 수원시 팔달구 매산로 21-11, 2~3층" data-en="2F–3F, 21-11 Maesan-ro, Paldal-gu, Suwon-si, Gyeonggi-do, South Korea">경기도 수원시 팔달구 매산로 21-11, 2~3층</p>
+ </div>
+ <div class="flex flex-wrap gap-2 mt-auto pt-1">
+  <a class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 hover:bg-emerald-500/20 transition" href="https://map.naver.com/p/search/%EB%A7%8C%EC%84%9D%EC%A7%91%20%EC%88%98%EC%9B%90%EC%97%AD%EC%A0%90%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%EB%A7%A4%EC%82%B0%EB%A1%9C%2021-11%2C%202~3%EC%B8%B5" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-map-location-dot"></i><span data-ko="네이버 지도" data-en="Naver Maps">네이버 지도</span></a>
+  <a class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold bg-blue-500/10 text-blue-300 border border-blue-500/25 hover:bg-blue-500/20 transition" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%A7%8C%EC%84%9D%EC%A7%91%20%EC%88%98%EC%9B%90%EC%97%AD%EC%A0%90%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%EB%A7%A4%EC%82%B0%EB%A1%9C%2021-11%2C%202~3%EC%B8%B5" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-google"></i><span data-ko="구글 지도" data-en="Google Maps">구글 지도</span></a>
+ </div>
+</article>
+
+<article class="suwon-place-card glass-panel rounded-2xl border border-white/10 p-5 flex flex-col gap-3 hover:-translate-y-1 hover:border-cyan-400/40 transition duration-200"
+ data-integrated-suwon="true" data-place-id="suwon-janjan" data-place-name="잔잔 수원역점" data-category="놀거리/술집" data-category-en="Things to do / Pubs" data-subcategory="이자카야 · 꼬치">
+ <div class="flex items-center justify-between gap-2">
+  <span class="text-[11px] font-bold rounded-full px-3 py-1 bg-cyan-500/10 text-cyan-300 border border-cyan-500/20" data-ko="이자카야 · 꼬치" data-en="Izakaya · Yakitori">이자카야 · 꼬치</span>
+  <span class="text-[10px] text-gray-500" data-ko="수원역 주변" data-en="Near Suwon Station">수원역 주변</span>
+ </div>
+ <h3 class="place-name text-lg font-black text-white leading-snug" data-ko="잔잔 수원역점" data-en="Janjan · Suwon Station">잔잔 수원역점</h3>
+ <p class="text-sm text-gray-300 leading-relaxed" data-ko="수제 꼬치와 사시미, 국물 안주를 즐길 수 있는 이자카야." data-en="An izakaya near Suwon Station serving handmade skewers, sashimi, and hot dishes.">수제 꼬치와 사시미, 국물 안주를 즐길 수 있는 이자카야.</p>
+ <div class="pt-2 border-t border-white/10">
+  <p class="text-[10px] text-gray-500 font-semibold mb-1" data-ko="주소" data-en="Address">주소</p>
+  <p class="text-xs text-gray-400 leading-relaxed" data-ko="경기도 수원시 팔달구 향교로 43, 1층" data-en="1F, 43 Hyanggyo-ro, Paldal-gu, Suwon-si, Gyeonggi-do, South Korea">경기도 수원시 팔달구 향교로 43, 1층</p>
+ </div>
+ <div class="flex flex-wrap gap-2 mt-auto pt-1">
+  <a class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 hover:bg-emerald-500/20 transition" href="https://map.naver.com/p/search/%EC%9E%94%EC%9E%94%20%EC%88%98%EC%9B%90%EC%97%AD%EC%A0%90%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%ED%96%A5%EA%B5%90%EB%A1%9C%2043%2C%201%EC%B8%B5" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-map-location-dot"></i><span data-ko="네이버 지도" data-en="Naver Maps">네이버 지도</span></a>
+  <a class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold bg-blue-500/10 text-blue-300 border border-blue-500/25 hover:bg-blue-500/20 transition" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%9E%94%EC%9E%94%20%EC%88%98%EC%9B%90%EC%97%AD%EC%A0%90%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%ED%96%A5%EA%B5%90%EB%A1%9C%2043%2C%201%EC%B8%B5" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-google"></i><span data-ko="구글 지도" data-en="Google Maps">구글 지도</span></a>
+ </div>
+</article>
+
+<article class="suwon-place-card glass-panel rounded-2xl border border-white/10 p-5 flex flex-col gap-3 hover:-translate-y-1 hover:border-cyan-400/40 transition duration-200"
+ data-integrated-suwon="true" data-place-id="suwon-owl-mountain" data-place-name="부엉이산장 수원역점" data-category="놀거리/술집" data-category-en="Things to do / Pubs" data-subcategory="한식 요리주점">
+ <div class="flex items-center justify-between gap-2">
+  <span class="text-[11px] font-bold rounded-full px-3 py-1 bg-cyan-500/10 text-cyan-300 border border-cyan-500/20" data-ko="한식 요리주점" data-en="Korean pub">한식 요리주점</span>
+  <span class="text-[10px] text-gray-500" data-ko="수원역 주변" data-en="Near Suwon Station">수원역 주변</span>
+ </div>
+ <h3 class="place-name text-lg font-black text-white leading-snug" data-ko="부엉이산장 수원역점" data-en="Owl Lodge · Suwon Station">부엉이산장 수원역점</h3>
+ <p class="text-sm text-gray-300 leading-relaxed" data-ko="도리탕과 전, 구이 등 한식 안주를 중심으로 하는 수원역 요리주점." data-en="A Korean pub near Suwon Station focused on braised chicken, pancakes, and grilled dishes.">도리탕과 전, 구이 등 한식 안주를 중심으로 하는 수원역 요리주점.</p>
+ <div class="pt-2 border-t border-white/10">
+  <p class="text-[10px] text-gray-500 font-semibold mb-1" data-ko="주소" data-en="Address">주소</p>
+  <p class="text-xs text-gray-400 leading-relaxed" data-ko="경기도 수원시 팔달구 향교로 20-1, 1층" data-en="1F, 20-1 Hyanggyo-ro, Paldal-gu, Suwon-si, Gyeonggi-do, South Korea">경기도 수원시 팔달구 향교로 20-1, 1층</p>
+ </div>
+ <div class="flex flex-wrap gap-2 mt-auto pt-1">
+  <a class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 hover:bg-emerald-500/20 transition" href="https://map.naver.com/p/search/%EB%B6%80%EC%97%89%EC%9D%B4%EC%82%B0%EC%9E%A5%20%EC%88%98%EC%9B%90%EC%97%AD%EC%A0%90%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%ED%96%A5%EA%B5%90%EB%A1%9C%2020-1%2C%201%EC%B8%B5" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-map-location-dot"></i><span data-ko="네이버 지도" data-en="Naver Maps">네이버 지도</span></a>
+  <a class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold bg-blue-500/10 text-blue-300 border border-blue-500/25 hover:bg-blue-500/20 transition" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%B6%80%EC%97%89%EC%9D%B4%EC%82%B0%EC%9E%A5%20%EC%88%98%EC%9B%90%EC%97%AD%EC%A0%90%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%ED%96%A5%EA%B5%90%EB%A1%9C%2020-1%2C%201%EC%B8%B5" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-google"></i><span data-ko="구글 지도" data-en="Google Maps">구글 지도</span></a>
+ </div>
+</article>
+
+</template>
+
+
+
+    </main>
+
+
+
+
+
+
+
+    <div id="bookmarkDrawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-sm glass-panel bg-slate-950/95 border-l border-white/10 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+
+
+
+        <div class="p-4 border-b border-white/10 flex items-center justify-between">
+
+
+
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+
+
+
+                <i class="fa-solid fa-bookmark text-amber-400"></i> 내가 저장한 장소
+
+
+
+            </h3>
+
+
+
+            <button onclick="toggleBookmarkDrawer()" class="p-2 text-gray-400 hover:text-white rounded-lg">
+
+
+
+                <i class="fa-solid fa-xmark text-lg"></i>
+
+
+
+            </button>
+
+
+
+        </div>
+
+
+
+        <div id="bookmarkList" class="p-4 flex-grow overflow-y-auto space-y-3">
+
+
+
+            <!-- Bookmarked items injected here -->
+
+
+
+        </div>
+
+
+
+        <div class="p-4 border-t border-white/10 text-center">
+
+
+
+            <p class="text-[11px] text-gray-500">브라우저 내 저장소(LocalStorage)에 안전하게 유지됩니다.</p>
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+
+
+
+    <footer class="mt-20 border-t border-white/10 glass-panel py-8">
+
+
+
+        <div class="max-w-7xl mx-auto px-4 text-center sm:flex sm:justify-between sm:items-center">
+
+
+
+            <div class="mb-4 sm:mb-0">
+
+
+
+                <span class="text-sm font-bold text-white">장안플레이스 (Jangan Place)</span>
+
+
+
+                <p class="text-xs text-gray-500 mt-0.5">Designed for Jangan University Students</p>
+
+
+
+            </div>
+
+
+
+            <p class="text-xs text-gray-500">
+
+
+
+                &copy; 2026 Jangan Place. All Rights Reserved. Data synced with Naver Maps.
+
+
+
+            </p>
+
+
+
+        </div>
+
+
+
+    </footer>
+
+
+
+
+
+
+
+    <!-- Custom JavaScript Link -->
+
+
+
+    <script src="janganplace.js"></script>
+
+    <script>
+
+        // Local storage helpers: gracefully handle browsers that block storage.
+
+        function safeStorageGet(key) {
+
+            try { return localStorage.getItem(key); } catch (error) { return null; }
+
+        }
+
+        function safeStorageSet(key, value) {
+
+            try { localStorage.setItem(key, value); } catch (error) { console.warn('Local storage is unavailable.', error); }
+
+        }
+
+
+
+        let currentLanguage = safeStorageGet('janganplace-language') === 'en' ? 'en' : 'ko';
+
+
+
+        // Front-end demonstration login. Only the display name and email are saved;
+
+        // the password is never stored. Real identity verification requires a backend.
+
+        const LOGIN_STORAGE_KEY = 'janganplace-user';
+
+        let currentUser = readLoginUser();
+
+
+
+        function readLoginUser() {
+
+            try {
+
+                const user = JSON.parse(safeStorageGet(LOGIN_STORAGE_KEY) || 'null');
+
+                if (!user || typeof user.name !== 'string' || typeof user.email !== 'string') return null;
+
+                return { name: user.name.slice(0, 24), email: user.email.slice(0, 120) };
+
+            } catch (error) {
+
+                return null;
+
+            }
+
+        }
+
+
+
+        function getLoginText(korean, english) {
+
+            return currentLanguage === 'en' ? english : korean;
+
+        }
+
+
+
+        function updateAuthUI() {
+
+            const loginButton = document.getElementById('loginOpenButton');
+
+            const loginButtonText = document.getElementById('loginOpenButtonText');
+
+            const loggedInArea = document.getElementById('loggedInArea');
+
+            const loggedInName = document.getElementById('loggedInName');
+
+            const logoutButton = document.getElementById('logoutButton');
+
+            if (!loginButton || !loggedInArea) return;
+
+
+
+            const isLoggedIn = Boolean(currentUser);
+
+            loginButton.classList.toggle('hidden', isLoggedIn);
+
+            loggedInArea.classList.toggle('hidden', !isLoggedIn);
+
+            loggedInArea.classList.toggle('flex', isLoggedIn);
+
+            if (loginButtonText) loginButtonText.textContent = getLoginText('로그인', 'Log in');
+
+            if (loggedInName) loggedInName.textContent = currentUser ? currentUser.name : '';
+
+            if (logoutButton) logoutButton.textContent = getLoginText('로그아웃', 'Log out');
+
+        }
+
+
+
+        function syncBodyScrollLock() {
+
+            const ids = ['reviewModal', 'placeDetailModal', 'loginModal'];
+
+            const hasOpenModal = ids.some(id => {
+
+                const element = document.getElementById(id);
+
+                return element && element.classList.contains('is-open');
+
+            });
+
+            document.body.style.overflow = hasOpenModal ? 'hidden' : '';
+
+        }
+
+
+
+        function ensureLoginModal() {
+
+            let backdrop = document.getElementById('loginModal');
+
+            if (backdrop) return backdrop;
+
+
+
+            backdrop = makeElement('div', 'auth-modal-backdrop');
+
+            backdrop.id = 'loginModal';
+
+            backdrop.setAttribute('aria-hidden', 'true');
+
+            const dialog = makeElement('section', 'auth-modal-dialog');
+
+            dialog.setAttribute('role', 'dialog');
+
+            dialog.setAttribute('aria-modal', 'true');
+
+            dialog.setAttribute('aria-labelledby', 'loginModalTitle');
+
+
+
+            const header = makeElement('div', 'flex items-start justify-between gap-4 px-5 py-4 border-b border-white/10');
+
+            const headingGroup = makeElement('div', 'min-w-0');
+
+            headingGroup.appendChild(makeElement('p', 'text-[10px] font-bold tracking-widest uppercase text-cyan-400 mb-1', 'JANGAN PLACE'));
+
+            const heading = makeElement('h2', 'text-xl font-black text-white', '로그인');
+
+            heading.id = 'loginModalTitle';
+
+            const subtitle = makeElement('p', 'text-xs text-gray-400 mt-1', '로그인하면 리뷰를 작성할 수 있습니다.');
+
+            subtitle.id = 'loginModalSubtitle';
+
+            headingGroup.append(heading, subtitle);
+
+
+
+            const close = makeElement('button', 'login-modal-close shrink-0 w-9 h-9 rounded-lg border border-white/10 text-gray-400 hover:text-white hover:bg-white/10 transition flex items-center justify-center');
+
+            close.type = 'button';
+
+            close.setAttribute('aria-label', '닫기');
+
+            close.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+
+            header.append(headingGroup, close);
+
+
+
+            const content = makeElement('div', 'p-5');
+
+            const form = makeElement('form', 'login-form space-y-3');
+
+            form.id = 'loginForm';
+
+
+
+            const makeField = (id, type, labelText, placeholder, autocomplete) => {
+
+                const label = makeElement('label', 'block text-xs font-semibold text-gray-400', labelText);
+
+                const input = makeElement('input', 'mt-1.5');
+
+                input.id = id;
+
+                input.name = id;
+
+                input.type = type;
+
+                input.placeholder = placeholder;
+
+                input.autocomplete = autocomplete;
+
+                input.required = true;
+
+                if (id === 'loginName') input.maxLength = 24;
+
+                if (id === 'loginPassword') input.minLength = 4;
+
+                label.appendChild(input);
+
+                return { label, input };
+
+            };
+
+
+
+            const nameField = makeField('loginName', 'text', '닉네임', '사용할 닉네임을 입력해 주세요.', 'nickname');
+
+            const emailField = makeField('loginEmail', 'email', '이메일', 'example@email.com', 'email');
+
+            const passwordField = makeField('loginPassword', 'password', '비밀번호 (시연용)', '비밀번호를 입력해 주세요.', 'current-password');
+
+            form.append(nameField.label, emailField.label, passwordField.label);
+
+
+
+            const error = makeElement('p', 'hidden text-xs text-rose-500', '');
+
+            error.id = 'loginError';
+
+            error.setAttribute('role', 'alert');
+
+            form.appendChild(error);
+
+
+
+            const submit = makeElement('button', 'w-full inline-flex justify-center items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-500 px-5 py-3 text-sm font-bold text-white hover:brightness-110 transition', '로그인');
+
+            submit.type = 'submit';
+
+            submit.id = 'loginSubmitButton';
+
+            form.appendChild(submit);
+
+
+
+            const note = makeElement('p', 'text-[11px] leading-relaxed text-gray-500 mt-4', '시연용 로그인입니다. 비밀번호는 저장되지 않으며, 로그인 상태와 프로필만 이 브라우저에 저장됩니다. 실제 계정 인증에는 서버 연동이 필요합니다. 실제로 사용하는 비밀번호는 입력하지 마세요.');
+
+            note.id = 'loginDemoNote';
+
+            content.append(form, note);
+
+            dialog.append(header, content);
+
+            backdrop.appendChild(dialog);
+
+            document.body.appendChild(backdrop);
+
+
+
+            backdrop.addEventListener('click', event => {
+
+                if (event.target === backdrop) closeLoginModal();
+
+            });
+
+            close.addEventListener('click', closeLoginModal);
+
+            form.addEventListener('submit', handleLoginSubmit);
+
+            return backdrop;
+
+        }
+
+
+
+        function updateLoginModalLanguage() {
+
+            const backdrop = document.getElementById('loginModal');
+
+            if (!backdrop) return;
+
+            const english = currentLanguage === 'en';
+
+            const setText = (id, text) => {
+
+                const element = document.getElementById(id);
+
+                if (element) element.textContent = text;
+
+            };
+
+            setText('loginModalTitle', english ? 'Log in' : '로그인');
+
+            setText('loginModalSubtitle', english ? 'Log in to write a review.' : '로그인하면 리뷰를 작성할 수 있습니다.');
+
+            setText('loginDemoNote', english
+
+                ? 'This is a demo login. Your password is not saved; only your profile and login state are stored in this browser. Real account verification requires a backend. Do not enter a password you use elsewhere.'
+
+                : '시연용 로그인입니다. 비밀번호는 저장되지 않으며, 로그인 상태와 프로필만 이 브라우저에 저장됩니다. 실제 계정 인증에는 서버 연동이 필요합니다. 실제로 사용하는 비밀번호는 입력하지 마세요.');
+
+            const labels = backdrop.querySelectorAll('form label');
+
+            if (labels[0]) labels[0].childNodes[0].nodeValue = english ? 'Nickname' : '닉네임';
+
+            if (labels[1]) labels[1].childNodes[0].nodeValue = english ? 'Email' : '이메일';
+
+            if (labels[2]) labels[2].childNodes[0].nodeValue = english ? 'Password (demo only)' : '비밀번호 (시연용)';
+
+            const nameInput = document.getElementById('loginName');
+
+            const emailInput = document.getElementById('loginEmail');
+
+            const passwordInput = document.getElementById('loginPassword');
+
+            if (nameInput) nameInput.placeholder = english ? 'Enter a display name.' : '사용할 닉네임을 입력해 주세요.';
+
+            if (emailInput) emailInput.placeholder = 'example@email.com';
+
+            if (passwordInput) passwordInput.placeholder = english ? 'Enter a demo password.' : '비밀번호를 입력해 주세요.';
+
+            setText('loginSubmitButton', english ? 'Log in' : '로그인');
+
+            const close = backdrop.querySelector('.login-modal-close');
+
+            if (close) close.setAttribute('aria-label', english ? 'Close' : '닫기');
+
+        }
+
+
+
+        function openLoginModal() {
+
+            const backdrop = ensureLoginModal();
+
+            updateLoginModalLanguage();
+
+            const error = document.getElementById('loginError');
+
+            if (error) { error.textContent = ''; error.classList.add('hidden'); }
+
+            backdrop.classList.add('is-open');
+
+            backdrop.setAttribute('aria-hidden', 'false');
+
+            syncBodyScrollLock();
+
+            const nameInput = document.getElementById('loginName');
+
+            if (nameInput && currentUser) nameInput.value = currentUser.name;
+
+            const emailInput = document.getElementById('loginEmail');
+
+            if (emailInput && currentUser) emailInput.value = currentUser.email;
+
+            if (nameInput) nameInput.focus({ preventScroll: true });
+
+        }
+
+
+
+        function closeLoginModal() {
+
+            const backdrop = document.getElementById('loginModal');
+
+            if (!backdrop) return;
+
+            backdrop.classList.remove('is-open');
+
+            backdrop.setAttribute('aria-hidden', 'true');
+
+            const passwordInput = document.getElementById('loginPassword');
+
+            if (passwordInput) passwordInput.value = '';
+
+            syncBodyScrollLock();
+
+            const loginButton = document.getElementById('loginOpenButton');
+
+            if (loginButton && !currentUser) loginButton.focus();
+
+        }
+
+
+
+        function handleLoginSubmit(event) {
+
+            event.preventDefault();
+
+            const name = String(document.getElementById('loginName')?.value || '').trim();
+
+            const email = String(document.getElementById('loginEmail')?.value || '').trim();
+
+            const password = String(document.getElementById('loginPassword')?.value || '');
+
+            const error = document.getElementById('loginError');
+
+            if (!name || !email || password.length < 4) {
+
+                if (error) {
+
+                    error.textContent = getLoginText('닉네임, 이메일과 4자 이상의 시연용 비밀번호를 입력해 주세요.', 'Enter a nickname, email, and a demo password of at least 4 characters.');
+
+                    error.classList.remove('hidden');
+
+                }
+
+                return;
+
+            }
+
+
+
+            currentUser = { name: name.slice(0, 24), email: email.slice(0, 120) };
+
+            safeStorageSet(LOGIN_STORAGE_KEY, JSON.stringify(currentUser));
+
+            updateAuthUI();
+
+            closeLoginModal();
+
+            if (activeReviewCard && activeReviewCard.isConnected) {
+
+                renderReviewModal(activeReviewCard, getLoginText('로그인되었습니다. 리뷰를 작성해 보세요.', 'You are logged in. Write your review below.'));
+
+            }
+
+        }
+
+
+
+        function logoutUser() {
+
+            currentUser = null;
+
+            try { localStorage.removeItem(LOGIN_STORAGE_KEY); } catch (error) {}
+
+            updateAuthUI();
+
+            if (activeReviewCard && activeReviewCard.isConnected) renderReviewModal(activeReviewCard, getLoginText('로그아웃되었습니다.', 'You have logged out.'));
+
+        }
+
+
+
+        const koToEn = {
+
+            '라이트모드': 'Light mode',
+
+            '다크모드': 'Dark mode',
+
+            '북마크': 'Bookmarks',
+
+            '지도 뷰': 'Map view',
+
+            '🔥 장안대학교 상권·캠퍼스 라이프 포털': '🔥 Jangan University Area & Campus Life Portal',
+
+            '장안대생을 위한': 'For Jangan University students',
+
+            '리얼 핫플 가이드': 'Local Hotspot Guide',
+
+            '학교 앞 숨은 맛집부터 꿀공강 감성 카페, 신나는 놀거리까지!': 'Discover hidden restaurants, cozy cafes, and fun things to do near campus!',
+
+            '선배들과 동기들이 실시간 추천하는 힙한 스팟 모음집.': 'A collection of great spots recommended by fellow students.',
+
+            '상호명, 키워드 검색 (예: 엽기떡볶이, 보배반점, 국밥, 햄버거)': 'Search by place or keyword (e.g. tteokbokki, Chinese food, soup, burgers)',
+
+            '🍜 [중식] 진한 불향 짬뽕이 일품! 보배반점 봉담점': '🍜 [Chinese] Bold, smoky jjampong at Bobaebanjeom Bongdam',
+
+            '🌶️ [떡볶이] 스트레스 날리는 매운맛 동대문 엽기떡볶이': '🌶️ [Tteokbokki] Spicy comfort food at Dongdaemun Yupgi Tteokbokki',
+
+            '🍔 [햄버거] 프리미엄 수제버거 맛집 왓더버거': '🍔 [Burgers] Premium handmade burgers at What the Burger',
+
+            '🍲 [국밥] 든든한 진국 육수 만복돼지국밥': '🍲 [Korean soup] Hearty pork soup at Manbok Dwaeji Gukbap',
+
+            '🔥 [마라탕] 장안대생 마라 혈중 농도 채워주는 탕화쿵푸': '🔥 [Malatang] A malatang fix at Tanghuo Kungfu',
+
+            '총 ': 'Total ',
+
+            '개의 핫플레이스': ' hotspots',
+
+            '별점순': 'Top rated',
+
+            '좋아요순': 'Most liked',
+
+            '검색 결과가 없습니다': 'No results found',
+
+            '다른 키워드나 카테고리를 선택해 보세요!': 'Try another keyword or category.',
+
+            '장안대 주변 핫플 지도': 'Hotspots near Jangan University',
+
+            '마커를 클릭하면 원하는 장소의 상세 네이버 지도 길찾기로 연결됩니다.': 'Click a marker to open directions in Naver Maps.',
+
+            '장안대학교 중심': 'Centered on Jangan University',
+
+            '네이버 지도로 열기': 'Open in Naver Maps',
+
+            '내가 저장한 장소': 'Saved places',
+
+            '브라우저 내 저장소(LocalStorage)에 안전하게 유지됩니다.': 'Saved in this browser\'s local storage.',
+
+            '빠른 장소 목록': 'Quick location list',
+
+            '방문자 리뷰': 'Visitor reviews',
+
+            '리뷰 보기': 'View reviews',
+
+            '상세보기': 'View details',
+
+            '장소 상세 정보': 'Place details',
+
+            '장소의 상세 정보를 확인해 보세요.': 'Explore the details of this place.',
+
+            '리뷰 확인 및 작성': 'Read and write reviews',
+
+            '닫기': 'Close',
+
+            '첫 리뷰를 남겨보세요!': 'Be the first to leave a review!',
+
+            '평균 별점': 'Average rating',
+
+            '리뷰가 없습니다.': 'No reviews yet.',
+
+            '리뷰가 등록되었습니다.': 'Your review has been posted.',
+
+            '리뷰 작성': 'Write a review',
+
+            '아직 등록된 리뷰가 없습니다. 첫 리뷰를 남겨보세요!': 'No reviews yet. Be the first to leave one!',
+
+            '작성자': 'Name',
+
+            '닉네임': 'Nickname',
+
+            '별점': 'Rating',
+
+            '리뷰 내용': 'Your review',
+
+            '방문 경험을 공유해 주세요.': 'Share your experience.',
+
+            '리뷰 등록': 'Post review',
+
+            '이 브라우저에만 저장되며 다른 사용자에게 공유되지는 않습니다.': 'Saved only in this browser; not shared with other users.',
+
+            '리뷰를 작성하려면 닉네임과 내용을 입력해 주세요.': 'Enter a nickname and review before posting.',
+
+            '리뷰가 등록되었습니다.': 'Your review has been posted.',
+
+            '언어 선택': 'Select language',
+
+            '한국어': '한국어',
+
+            '영어': 'English',
+
+            '전체': 'All',
+
+            '맛집': 'Restaurants',
+
+            '카페': 'Cafes',
+
+            '놀거리': 'Things to do',
+
+            '술집': 'Pubs',
+
+            '편의시설': 'Convenience',
+
+            '기타': 'Other',
+
+            '© 2026 Jangan Place. All Rights Reserved. Data synced with Naver Maps.': '© 2026 Jangan Place. All Rights Reserved. Data synced with Naver Maps.'
+
+        };
+
+        const enToKo = Object.fromEntries(Object.entries(koToEn).map(([ko, en]) => [en, ko]));
+
+
+
+        function translateValue(value) {
+
+            const map = currentLanguage === 'en' ? koToEn : enToKo;
+
+            const trimmed = value.trim();
+
+            if (!trimmed || !Object.prototype.hasOwnProperty.call(map, trimmed)) return value;
+
+            return value.replace(trimmed, map[trimmed]);
+
+        }
+
+
+
+        function applyLanguage() {
+
+            document.documentElement.lang = currentLanguage;
+
+            const languageSelect = document.getElementById('languageSelect');
+
+            if (languageSelect) languageSelect.value = currentLanguage;
+
+
+
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+
+                acceptNode(node) {
+
+                    const parent = node.parentElement;
+
+                    if (!parent || parent.closest('script, style, textarea, #languageSelect')) return NodeFilter.FILTER_REJECT;
+
+                    return NodeFilter.FILTER_ACCEPT;
+
+                }
+
+            });
+
+            const textNodes = [];
+
+            while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+            textNodes.forEach(node => {
+
+                node.nodeValue = translateValue(node.nodeValue);
+
+            });
+
+
+
+            document.querySelectorAll('[placeholder], [aria-label], [title]').forEach(element => {
+
+                ['placeholder', 'aria-label', 'title'].forEach(attribute => {
+
+                    if (element.hasAttribute(attribute)) {
+
+                        element.setAttribute(attribute, translateValue(element.getAttribute(attribute)));
+
+                    }
+
+                });
+
+            });
+
+            // Theme button labels are refreshed separately so they always match the active theme and language.
+
+            const activeTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+
+            updateThemeButton(activeTheme);
+
+        }
+
+
+
+        function setLanguage(language) {
+
+            currentLanguage = language === 'en' ? 'en' : 'ko';
+
+            safeStorageSet('janganplace-language', currentLanguage);
+
+            applyLanguage();
+
+            // Refresh review controls, account controls, and any open dialogs in the selected language.
+
+            updateAuthUI();
+
+            updateLoginModalLanguage();
+
+            updateReviewTriggers();
+
+            if (activeReviewCard && activeReviewCard.isConnected) renderReviewModal(activeReviewCard);
+
+            if (activeDetailCard && activeDetailCard.isConnected) renderPlaceDetailModal(activeDetailCard);
+
+            applyLanguage();
+
+        }
+
+
+
+        function updateThemeButton(theme) {
+
+            const isDark = theme === 'dark';
+
+            const icon = document.getElementById('themeToggleIcon');
+
+            const text = document.getElementById('themeToggleText');
+
+            const button = document.getElementById('themeToggle');
+
+            if (icon && text && button) {
+
+                icon.className = isDark ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon text-indigo-500';
+
+                text.textContent = isDark
+
+                    ? (currentLanguage === 'en' ? 'Light mode' : '라이트모드')
+
+                    : (currentLanguage === 'en' ? 'Dark mode' : '다크모드');
+
+                button.setAttribute('aria-label', isDark
+
+                    ? (currentLanguage === 'en' ? 'Switch to light mode' : '라이트모드로 전환')
+
+                    : (currentLanguage === 'en' ? 'Switch to dark mode' : '다크모드로 전환'));
+
+            }
+
+        }
+
+
+
+        function applyTheme(theme) {
+
+            const isDark = theme === 'dark';
+
+            document.documentElement.classList.toggle('dark', isDark);
+
+            safeStorageSet('janganplace-theme', theme);
+
+            updateThemeButton(theme);
+
+        }
+
+
+
+        function toggleTheme() {
+
+            const isDark = document.documentElement.classList.contains('dark');
+
+            applyTheme(isDark ? 'light' : 'dark');
+
+        }
+
+
+
+        // Reviews are saved per place in this browser's localStorage.
+
+        // Selecting a place's review button opens a dedicated modal instead of
+
+        // displaying the review form inside every place card.
+
+        const REVIEW_STORAGE_KEY = 'janganplace-reviews';
+
+        let activeReviewCard = null;
+
+        let lastReviewTrigger = null;
+
+        let activeDetailCard = null;
+
+        let lastDetailTrigger = null;
+
+
+
+        function readAllReviews() {
+
+            try {
+
+                const parsed = JSON.parse(safeStorageGet(REVIEW_STORAGE_KEY) || '{}');
+
+                return parsed && typeof parsed === 'object' ? parsed : {};
+
+            } catch (error) {
+
+                return {};
+
+            }
+
+        }
+
+
+
+        function makeElement(tag, className, text) {
+
+            const element = document.createElement(tag);
+
+            if (className) element.className = className;
+
+            if (text !== undefined && text !== null) element.textContent = text;
+
+            return element;
+
+        }
+
+
+
+        function reviewText(korean, english) {
+
+            return currentLanguage === 'en' ? english : korean;
+
+        }
+
+
+
+        function getPlaceTitle(card) {
+
+            const titleElement = card.querySelector('[data-place-name], .place-name, .card-title, h3, h2, h4');
+
+            if (titleElement && titleElement.textContent.trim()) return titleElement.textContent.trim().slice(0, 120);
+
+            const image = card.querySelector('img[alt]');
+
+            if (image && image.alt.trim()) return image.alt.trim().slice(0, 120);
+
+            return (card.textContent || 'place').trim().replace(/\s+/g, ' ').slice(0, 80) || 'place';
+
+        }
+
+
+
+        function getPlaceId(card) {
+
+            if (card.dataset.reviewPlaceId) return card.dataset.reviewPlaceId;
+
+            const title = card.dataset.placeId || card.dataset.placeName || getPlaceTitle(card);
+
+            const slug = String(title).normalize('NFKC').toLocaleLowerCase()
+
+                .replace(/\s+/g, '-')
+
+                .replace(/[^\w가-힣-]/g, '')
+
+                .slice(0, 100) || 'place';
+
+            card.dataset.reviewPlaceId = slug;
+
+            return slug;
+
+        }
+
+
+
+        function ensureReviewModal() {
+
+            let backdrop = document.getElementById('reviewModal');
+
+            if (backdrop) return backdrop;
+
+
+
+            backdrop = makeElement('div', 'review-modal-backdrop');
+
+            backdrop.id = 'reviewModal';
+
+            backdrop.setAttribute('aria-hidden', 'true');
+
+            const dialog = makeElement('section', 'review-modal-dialog');
+
+            dialog.setAttribute('role', 'dialog');
+
+            dialog.setAttribute('aria-modal', 'true');
+
+            dialog.setAttribute('aria-labelledby', 'reviewModalTitle');
+
+
+
+            const header = makeElement('div', 'flex items-start justify-between gap-4 px-5 py-4 border-b border-white/10');
+
+            const titleGroup = makeElement('div', 'min-w-0');
+
+            const eyebrow = makeElement('p', 'text-[10px] font-bold tracking-widest uppercase text-cyan-400 mb-1', 'JANGAN PLACE');
+
+            const title = makeElement('h2', 'text-lg sm:text-xl font-black text-white break-words', '방문자 리뷰');
+
+            title.id = 'reviewModalTitle';
+
+            const subtitle = makeElement('p', 'text-xs text-gray-400 mt-1', '리뷰를 확인하고 방문 경험을 공유해 보세요.');
+
+            subtitle.id = 'reviewModalSubtitle';
+
+            titleGroup.append(eyebrow, title, subtitle);
+
+
+
+            const close = makeElement('button', 'review-modal-close shrink-0 w-9 h-9 rounded-lg border border-white/10 text-gray-400 hover:text-white hover:bg-white/10 transition flex items-center justify-center');
+
+            close.type = 'button';
+
+            close.setAttribute('aria-label', '닫기');
+
+            close.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+
+            header.append(titleGroup, close);
+
+
+
+            const body = makeElement('div', 'review-modal-scroll');
+
+            body.id = 'reviewModalBody';
+
+            dialog.append(header, body);
+
+            backdrop.appendChild(dialog);
+
+            document.body.appendChild(backdrop);
+
+
+
+            backdrop.addEventListener('click', event => {
+
+                if (event.target === backdrop) closeReviewModal();
+
+            });
+
+            close.addEventListener('click', closeReviewModal);
+
+            return backdrop;
+
+        }
+
+
+
+        function getPlaceReviewStats(placeId) {
+
+            const allReviews = readAllReviews();
+
+            const reviews = Array.isArray(allReviews[placeId]) ? allReviews[placeId] : [];
+
+            const average = reviews.length
+
+                ? reviews.reduce((sum, review) => sum + Number(review.rating || 0), 0) / reviews.length
+
+                : 0;
+
+            return { reviews, average };
+
+        }
+
+
+
+        function updateReviewTrigger(card) {
+
+            if (!card || !card.isConnected) return;
+
+            const placeId = getPlaceId(card);
+
+            let button = card.querySelector(':scope > .review-trigger');
+
+            if (!button) {
+
+                button = makeElement('button', 'review-trigger inline-flex items-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-4 py-2.5 text-xs font-bold text-cyan-300 hover:bg-cyan-500/20 hover:border-cyan-300/60 transition');
+
+                button.type = 'button';
+
+                button.dataset.reviewAction = 'open';
+
+                card.appendChild(button);
+
+            }
+
+            const stats = getPlaceReviewStats(placeId);
+
+            const countText = currentLanguage === 'en'
+
+                ? `${stats.reviews.length} ${stats.reviews.length === 1 ? 'review' : 'reviews'}`
+
+                : `리뷰 ${stats.reviews.length}개`;
+
+            const ratingText = stats.reviews.length ? ` · ★ ${stats.average.toFixed(1)}` : '';
+
+            const buttonMarkup = `<i class="fa-regular fa-comment-dots"></i><span>${reviewText('리뷰 보기', 'View reviews')}</span><span class="opacity-80">${countText}${ratingText}</span>`;
+
+            // Avoid unnecessary DOM mutations (the grid observer watches card descendants).
+
+            if (button.innerHTML !== buttonMarkup) button.innerHTML = buttonMarkup;
+
+            button.setAttribute('aria-label', `${reviewText('리뷰 보기', 'View reviews')} ${getPlaceTitle(card)}`);
+
+        }
+
+
+
+        function updateDetailTrigger(card) {
+
+            if (!card || !card.isConnected) return;
+
+            let button = card.querySelector(':scope > .detail-trigger');
+
+            if (!button) {
+
+                button = makeElement('button', 'detail-trigger inline-flex items-center gap-2 rounded-xl border border-indigo-400/30 bg-indigo-500/10 px-4 py-2.5 text-xs font-bold text-indigo-300 hover:bg-indigo-500/20 hover:border-indigo-300/60 transition');
+
+                button.type = 'button';
+
+                button.dataset.detailAction = 'open';
+
+                card.appendChild(button);
+
+            }
+
+            const markup = `<i class="fa-solid fa-circle-info"></i><span>${reviewText('상세보기', 'View details')}</span>`;
+
+            if (button.innerHTML !== markup) button.innerHTML = markup;
+
+            button.setAttribute('aria-label', `${reviewText('상세보기', 'View details')} ${getPlaceTitle(card)}`);
+
+        }
+
+
+
+        function ensureDetailModal() {
+
+            let backdrop = document.getElementById('placeDetailModal');
+
+            if (backdrop) return backdrop;
+
+
+
+            backdrop = makeElement('div', 'review-modal-backdrop');
+
+            backdrop.id = 'placeDetailModal';
+
+            backdrop.setAttribute('aria-hidden', 'true');
+
+            const dialog = makeElement('section', 'detail-modal-dialog');
+
+            dialog.setAttribute('role', 'dialog');
+
+            dialog.setAttribute('aria-modal', 'true');
+
+            dialog.setAttribute('aria-labelledby', 'placeDetailModalTitle');
+
+
+
+            const header = makeElement('div', 'flex items-start justify-between gap-4 px-5 py-4 border-b border-white/10');
+
+            const titleGroup = makeElement('div', 'min-w-0');
+
+            titleGroup.appendChild(makeElement('p', 'text-[10px] font-bold tracking-widest uppercase text-cyan-400 mb-1', 'JANGAN PLACE'));
+
+            const title = makeElement('h2', 'text-lg sm:text-xl font-black text-white break-words', reviewText('장소 상세 정보', 'Place details'));
+
+            title.id = 'placeDetailModalTitle';
+
+            const subtitle = makeElement('p', 'text-xs text-gray-400 mt-1', reviewText('장소의 상세 정보를 확인해 보세요.', 'Explore the details of this place.'));
+
+            subtitle.id = 'placeDetailModalSubtitle';
+
+            titleGroup.append(title, subtitle);
+
+
+
+            const close = makeElement('button', 'detail-modal-close shrink-0 w-9 h-9 rounded-lg border border-white/10 text-gray-400 hover:text-white hover:bg-white/10 transition flex items-center justify-center');
+
+            close.type = 'button';
+
+            close.setAttribute('aria-label', reviewText('닫기', 'Close'));
+
+            close.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+
+            header.append(titleGroup, close);
+
+
+
+            const body = makeElement('div', 'detail-modal-scroll');
+
+            body.id = 'placeDetailModalBody';
+
+            dialog.append(header, body);
+
+            backdrop.appendChild(dialog);
+
+            document.body.appendChild(backdrop);
+
+
+
+            backdrop.addEventListener('click', event => {
+
+                if (event.target === backdrop) closePlaceDetailModal();
+
+            });
+
+            close.addEventListener('click', closePlaceDetailModal);
+
+            return backdrop;
+
+        }
+
+
+
+        function renderPlaceDetailModal(card) {
+
+            if (!card || !card.isConnected) return;
+
+            const backdrop = ensureDetailModal();
+
+            const title = document.getElementById('placeDetailModalTitle');
+
+            const subtitle = document.getElementById('placeDetailModalSubtitle');
+
+            const body = document.getElementById('placeDetailModalBody');
+
+            title.textContent = getPlaceTitle(card);
+
+            subtitle.textContent = reviewText('장소의 상세 정보를 확인해 보세요.', 'Explore the details of this place.');
+
+            body.replaceChildren();
+
+
+
+            // Show the full information already rendered in the place card.
+
+            const copy = card.cloneNode(true);
+
+            copy.classList.add('detail-card-copy');
+
+            copy.removeAttribute('id');
+
+            copy.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
+
+            copy.querySelectorAll('.detail-trigger, .review-trigger, button').forEach(element => element.remove());
+
+            copy.querySelectorAll('[onclick]').forEach(element => element.removeAttribute('onclick'));
+
+            body.appendChild(copy);
+
+
+
+            const actions = makeElement('div', 'flex flex-col sm:flex-row gap-2 mt-5 pt-4 border-t border-white/10');
+
+            const reviewButton = makeElement('button', 'detail-action-button flex-1');
+
+            reviewButton.type = 'button';
+
+            const stats = getPlaceReviewStats(getPlaceId(card));
+
+            reviewButton.innerHTML = `<i class="fa-regular fa-comment-dots"></i><span>${reviewText('리뷰 확인 및 작성', 'Read and write reviews')} (${stats.reviews.length})</span>`;
+
+            reviewButton.addEventListener('click', () => {
+
+                closePlaceDetailModal();
+
+                openReviewModal(card, card.querySelector('.review-trigger'));
+
+            });
+
+            actions.appendChild(reviewButton);
+
+
+
+            const mapLink = Array.from(card.querySelectorAll('a[href]')).find(link => /naver\.com|kakao\.com|google\./i.test(link.href));
+
+            if (mapLink) {
+
+                const mapButton = makeElement('a', 'detail-action-button flex-1');
+
+                mapButton.href = mapLink.href;
+
+                mapButton.target = '_blank';
+
+                mapButton.rel = 'noopener noreferrer';
+
+                mapButton.innerHTML = `<i class="fa-solid fa-map-location-dot"></i><span>${reviewText('지도에서 보기', 'View on map')}</span>`;
+
+                actions.appendChild(mapButton);
+
+            }
+
+            body.appendChild(actions);
+
+
+
+            backdrop.classList.add('is-open');
+
+            backdrop.setAttribute('aria-hidden', 'false');
+
+            syncBodyScrollLock();
+
+            const closeButton = backdrop.querySelector('.detail-modal-close');
+
+            closeButton.setAttribute('aria-label', reviewText('닫기', 'Close'));
+
+        }
+
+
+
+        function openPlaceDetailModal(card, trigger) {
+
+            if (!card) return;
+
+            activeDetailCard = card;
+
+            lastDetailTrigger = trigger || card.querySelector('.detail-trigger') || card;
+
+            renderPlaceDetailModal(card);
+
+        }
+
+
+
+        function closePlaceDetailModal() {
+
+            const backdrop = document.getElementById('placeDetailModal');
+
+            if (!backdrop) return;
+
+            backdrop.classList.remove('is-open');
+
+            backdrop.setAttribute('aria-hidden', 'true');
+
+            syncBodyScrollLock();
+
+            activeDetailCard = null;
+
+            if (lastDetailTrigger && lastDetailTrigger.isConnected && typeof lastDetailTrigger.focus === 'function') lastDetailTrigger.focus();
+
+        }
+
+
+
+        function updateReviewTriggers() {
+
+            const grid = document.getElementById('placesGrid');
+
+            if (!grid) return;
+
+            Array.from(grid.children).forEach(card => {
+
+                if (card instanceof HTMLElement) {
+
+                    updateDetailTrigger(card);
+
+                    updateReviewTrigger(card);
+
+                }
+
+            });
+
+        }
+
+
+
+        function renderReviewModal(card, notice = '') {
+
+            if (!card || !card.isConnected) return;
+
+            const backdrop = ensureReviewModal();
+
+            const placeId = getPlaceId(card);
+
+            const placeTitle = getPlaceTitle(card);
+
+            const { reviews, average } = getPlaceReviewStats(placeId);
+
+            const title = document.getElementById('reviewModalTitle');
+
+            const subtitle = document.getElementById('reviewModalSubtitle');
+
+            const body = document.getElementById('reviewModalBody');
+
+            title.textContent = `${placeTitle} · ${reviewText('방문자 리뷰', 'Visitor reviews')}`;
+
+            subtitle.textContent = reviewText('리뷰를 확인하고 방문 경험을 공유해 보세요.', 'Read reviews and share your visit experience.');
+
+            body.replaceChildren();
+
+
+
+            const summary = makeElement('div', 'flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-400/20 bg-amber-400/5 p-4 mb-5');
+
+            const summaryLeft = makeElement('div', 'flex items-center gap-2');
+
+            const star = makeElement('span', 'text-2xl text-amber-400', '★');
+
+            const score = makeElement('strong', 'text-2xl font-black text-white tabular-nums', reviews.length ? average.toFixed(1) : '—');
+
+            const scoreLabel = makeElement('span', 'text-xs text-gray-400', reviewText('평균 별점', 'Average rating'));
+
+            summaryLeft.append(star, score, scoreLabel);
+
+            summary.append(summaryLeft, makeElement('span', 'text-xs text-gray-400', `${reviews.length}${reviewText('개 리뷰', reviews.length === 1 ? ' review' : ' reviews')}`));
+
+            body.appendChild(summary);
+
+
+
+            body.appendChild(makeElement('h3', 'text-sm font-bold text-white mb-3', reviewText('방문자 리뷰', 'Visitor reviews')));
+
+            const reviewList = makeElement('div', 'space-y-3 mb-7');
+
+            if (!reviews.length) {
+
+                const empty = makeElement('div', 'rounded-xl border border-dashed border-white/15 px-4 py-8 text-center');
+
+                empty.appendChild(makeElement('i', 'fa-regular fa-comments text-2xl text-gray-500 mb-3'));
+
+                empty.appendChild(makeElement('p', 'text-sm text-gray-400', reviewText('아직 등록된 리뷰가 없습니다.', 'No reviews yet.')));
+
+                empty.appendChild(makeElement('p', 'text-xs text-gray-500 mt-1', reviewText('첫 리뷰를 남겨보세요!', 'Be the first to leave a review!')));
+
+                reviewList.appendChild(empty);
+
+            } else {
+
+                reviews.slice().reverse().forEach(review => {
+
+                    const item = makeElement('article', 'rounded-xl border border-white/10 bg-white/5 p-4');
+
+                    const meta = makeElement('div', 'flex items-center justify-between gap-2 mb-2');
+
+                    const author = makeElement('span', 'text-sm font-bold text-white', review.name || reviewText('익명', 'Guest'));
+
+                    const dateText = review.createdAt
+
+                        ? new Date(review.createdAt).toLocaleDateString(currentLanguage === 'en' ? 'en-US' : 'ko-KR')
+
+                        : '';
+
+                    const date = makeElement('time', 'text-[11px] text-gray-500', dateText);
+
+                    meta.append(author, date);
+
+                    const rating = Math.max(1, Math.min(5, Number(review.rating) || 1));
+
+                    const stars = makeElement('div', 'text-amber-400 text-sm mb-2', `${'★'.repeat(rating)}${'☆'.repeat(5-rating)}`);
+
+                    const content = makeElement('p', 'text-sm leading-relaxed text-gray-300 whitespace-pre-wrap break-words', review.content || '');
+
+                    item.append(meta, stars, content);
+
+                    reviewList.appendChild(item);
+
+                });
+
+            }
+
+            body.appendChild(reviewList);
+
+
+
+            const formSection = makeElement('section', 'border-t border-white/10 pt-5');
+
+            formSection.appendChild(makeElement('h3', 'text-sm font-bold text-white mb-3', reviewText('리뷰 작성하기', 'Write a review')));
+
+            if (notice) formSection.appendChild(makeElement('p', 'review-status text-xs text-emerald-500 mb-3', notice));
+
+
+
+            if (!currentUser) {
+
+                formSection.appendChild(makeElement('p', 'text-sm text-gray-400 mb-3', reviewText('리뷰를 작성하려면 로그인해 주세요. 장소와 기존 리뷰는 로그인 없이 볼 수 있습니다.', 'Please log in to write a review. You can browse places and read reviews without logging in.')));
+
+                const loginButton = makeElement('button', 'inline-flex justify-center items-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-500 px-5 py-2.5 text-xs font-bold text-white hover:brightness-110 transition', '');
+
+                loginButton.type = 'button';
+
+                loginButton.innerHTML = `<i class="fa-solid fa-user"></i> ${reviewText('로그인하고 리뷰 쓰기', 'Log in to write a review')}`;
+
+                loginButton.addEventListener('click', openLoginModal);
+
+                formSection.appendChild(loginButton);
+
+                body.appendChild(formSection);
+
+            } else {
+
+                const form = makeElement('form', 'review-form space-y-3');
+
+                form.dataset.placeId = placeId;
+
+
+
+                const author = makeElement('p', 'text-xs text-gray-400', `${reviewText('작성자', 'Posting as')}: ${currentUser.name}`);
+
+                const ratingLabel = makeElement('label', 'block text-xs font-semibold text-gray-400', reviewText('별점', 'Rating'));
+
+                const ratingSelect = makeElement('select', 'mt-1.5');
+
+                ratingSelect.name = 'rating';
+
+                [5, 4, 3, 2, 1].forEach(value => {
+
+                    const option = makeElement('option', '', `${value} ${'★'.repeat(value)}`);
+
+                    option.value = String(value);
+
+                    ratingSelect.appendChild(option);
+
+                });
+
+                ratingLabel.appendChild(ratingSelect);
+
+
+
+                const contentLabel = makeElement('label', 'block text-xs font-semibold text-gray-400', reviewText('리뷰 내용', 'Your review'));
+
+                const contentInput = makeElement('textarea', 'mt-1.5');
+
+                contentInput.name = 'content';
+
+                contentInput.maxLength = 500;
+
+                contentInput.placeholder = reviewText('방문 경험을 자세히 공유해 주세요.', 'Tell others about your experience.');
+
+                contentInput.required = true;
+
+                contentLabel.appendChild(contentInput);
+
+
+
+                const submitRow = makeElement('div', 'flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1');
+
+                submitRow.appendChild(makeElement('p', 'text-[11px] text-gray-500', reviewText('리뷰는 이 브라우저에 저장됩니다.', 'Reviews are saved in this browser.')));
+
+                const submit = makeElement('button', 'inline-flex justify-center items-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-500 px-5 py-2.5 text-xs font-bold text-white hover:brightness-110 transition', '');
+
+                submit.type = 'submit';
+
+                submit.innerHTML = `<i class="fa-solid fa-paper-plane"></i> ${reviewText('리뷰 등록', 'Post review')}`;
+
+                submitRow.appendChild(submit);
+
+                form.append(author, ratingLabel, contentLabel, submitRow);
+
+                formSection.appendChild(form);
+
+                body.appendChild(formSection);
+
+            }
+
+
+
+            backdrop.classList.add('is-open');
+
+            backdrop.setAttribute('aria-hidden', 'false');
+
+            syncBodyScrollLock();
+
+            const closeButton = backdrop.querySelector('.review-modal-close');
+
+            closeButton.setAttribute('aria-label', reviewText('닫기', 'Close'));
+
+            const focusTarget = currentUser ? body.querySelector('textarea') : body.querySelector('button');
+
+            if (focusTarget) focusTarget.focus({ preventScroll: true });
+
+        }
+
+
+
+        function openReviewModal(card, trigger) {
+
+            activeReviewCard = card;
+
+            lastReviewTrigger = trigger || card.querySelector('.review-trigger');
+
+            renderReviewModal(card);
+
+        }
+
+
+
+        function closeReviewModal() {
+
+            const backdrop = document.getElementById('reviewModal');
+
+            if (!backdrop) return;
+
+            backdrop.classList.remove('is-open');
+
+            backdrop.setAttribute('aria-hidden', 'true');
+
+            syncBodyScrollLock();
+
+            activeReviewCard = null;
+
+            if (lastReviewTrigger && lastReviewTrigger.isConnected) lastReviewTrigger.focus();
+
+        }
+
+
+
+        function scanPlaceCards() {
+
+            updateReviewTriggers();
+
+        }
+
+
+
+        document.addEventListener('click', function (event) {
+
+            if (!event.target.closest) return;
+
+
+
+            const detailTrigger = event.target.closest('.detail-trigger');
+
+            if (detailTrigger) {
+
+                const card = detailTrigger.closest('#placesGrid > *');
+
+                if (card) openPlaceDetailModal(card, detailTrigger);
+
+                return;
+
+            }
+
+
+
+            const card = event.target.closest('#placesGrid > *');
+
+            if (card && !event.target.closest('button, a, input, select, textarea, label, [role="button"]')) {
+
+                openPlaceDetailModal(card, card);
+
+            }
+
+        });
+
+
+
+        document.addEventListener('click', function (event) {
+
+            const trigger = event.target.closest && event.target.closest('.review-trigger');
+
+            if (!trigger) return;
+
+            const card = trigger.closest('#placesGrid > *');
+
+            if (card) openReviewModal(card, trigger);
+
+        });
+
+
+
+        document.addEventListener('keydown', function (event) {
+
+            if (event.key === 'Escape') {
+
+                const loginModal = document.getElementById('loginModal');
+
+                if (loginModal && loginModal.classList.contains('is-open')) {
+
+                    closeLoginModal();
+
+                    return;
+
+                }
+
+                closePlaceDetailModal();
+
+                closeReviewModal();
+
+            }
+
+        });
+
+
+
+        document.addEventListener('submit', function (event) {
+
+            const form = event.target;
+
+            if (!(form instanceof HTMLFormElement) || !form.matches('.review-form')) return;
+
+            event.preventDefault();
+
+
+
+            const formData = new FormData(form);
+
+            if (!currentUser) {
+
+                renderReviewModal(activeReviewCard);
+
+                openLoginModal();
+
+                return;
+
+            }
+
+            const name = currentUser.name;
+
+            const rating = Number(formData.get('rating') || 5);
+
+            const content = String(formData.get('content') || '').trim();
+
+            if (!content) {
+
+                alert(reviewText('리뷰 내용을 입력해 주세요.', 'Please enter your review.'));
+
+                return;
+
+            }
+
+
+
+            const placeId = form.dataset.placeId;
+
+            const allReviews = readAllReviews();
+
+            if (!Array.isArray(allReviews[placeId])) allReviews[placeId] = [];
+
+            allReviews[placeId].push({
+
+                name: name.slice(0, 24),
+
+                rating: Math.max(1, Math.min(5, rating)),
+
+                content: content.slice(0, 500),
+
+                createdAt: new Date().toISOString()
+
+            });
+
+            safeStorageSet(REVIEW_STORAGE_KEY, JSON.stringify(allReviews));
+
+
+
+            const savedCard = activeReviewCard;
+
+            updateReviewTrigger(savedCard);
+
+            if (savedCard) renderReviewModal(savedCard, reviewText('리뷰가 등록되었습니다.', 'Your review has been posted.'));
+
+        });
+
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const savedTheme = safeStorageGet('janganplace-theme');
+
+            applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+
+
+
+            const languageSelect = document.getElementById('languageSelect');
+
+            if (languageSelect) {
+
+                languageSelect.value = currentLanguage;
+
+                languageSelect.addEventListener('change', event => setLanguage(event.target.value));
+
+            }
+
+
+
+            applyLanguage();
+
+            ensureLoginModal();
+
+            updateAuthUI();
+
+            const loginOpenButton = document.getElementById('loginOpenButton');
+
+            if (loginOpenButton) loginOpenButton.addEventListener('click', openLoginModal);
+
+            const logoutButton = document.getElementById('logoutButton');
+
+            if (logoutButton) logoutButton.addEventListener('click', logoutUser);
+
+            updateLoginModalLanguage();
+
+            ensureReviewModal();
+
+            scanPlaceCards();
+
+            const grid = document.getElementById('placesGrid');
+
+            if (grid) {
+
+                const observer = new MutationObserver(() => {
+
+                    scanPlaceCards();
+
+                    applyLanguage();
+
+                    updateReviewTriggers();
+
+                });
+
+                observer.observe(grid, { childList: true, subtree: true });
+
+            }
+
+        });
+
+    </script>
+
+
+
+
+
+
+
+<script>
+
+(function () {
+
+    // 온라인에 공개된 해당 매장 메뉴 가격을 기준으로 한 맛집 가격 데이터.
+    // priceValue는 아래 priceLabel에 적힌 메뉴의 표시 가격이며, 인분/세트/공유 메뉴 기준은 priceNote에 따로 적습니다.
+    const FOOD_PRICE_DATA = {
+        '보배반점 봉담점': {
+            priceValue: 8500, priceLabel: '보배짬뽕 8,500원', priceNote: '1인 식사 메뉴 기준',
+            source: 'https://matple.com/place-detail?id=VQssIkDy'
+        },
+        '동대문엽기떡볶이 화성봉담점': {
+            priceValue: 14000, priceLabel: '엽기메뉴 14,000원', priceNote: '기본 떡볶이 메뉴 기준 · 토핑/세트 별도',
+            source: 'https://www.daangn.com/kr/local-profile/동대문엽기떡볶이-화성봉담점-sir17hd1yt3n/'
+        },
+        '왓더버거 화성봉담점': {
+            priceValue: 10500, priceLabel: '통닭다리살 버거 세트 10,500원', priceNote: '세트 메뉴 기준',
+            source: 'https://www.catchtable.net/shop/what_the_burger_hwaseong_bongdam'
+        },
+        '롯데리아 화성봉담점': {
+            priceValue: 8900, priceLabel: '리아 불고기 세트 8,900원', priceNote: '세트 메뉴 기준',
+            source: 'https://www.diningcode.com/profile.php?rid=9btqciwcNjTL'
+        },
+        '맘스터치 봉담리치타워점': {
+            priceValue: 9000, priceLabel: '싸이버거 세트 9,000원', priceNote: '버거 + 감자 + 음료 세트 기준',
+            source: 'https://www.diningcode.com/profile.php?rid=0plJlOLrRv16'
+        },
+        '만복돼지국밥': {
+            priceValue: 10000, priceLabel: '돼지국밥 10,000원', priceNote: '1인 식사 메뉴 기준',
+            source: 'https://www.diningcode.com/profile.php?rid=StVnihoxVtsG'
+        },
+        '탕화쿵푸마라탕 봉담점': {
+            priceValue: 8000, priceLabel: '마라탕 8,000원부터', priceNote: '기본 시작 가격 · 재료 중량/추가 재료에 따라 달라짐',
+            source: 'https://www.diningcode.com/profile.php?rid=6w3M9wMMV6dR'
+        },
+        '자담치킨 봉담점': {
+            priceValue: 25000, priceLabel: '맵슐랭치킨 25,000원', priceNote: '치킨 한 마리 메뉴 기준',
+            source: 'https://www.diningcode.com/profile.php?rid=wgFfxZHFAYhr'
+        },
+        '교촌치킨 봉담점': {
+            priceValue: 23000, priceLabel: '허니콤보 23,000원', priceNote: '치킨 메뉴 기준',
+            source: 'https://www.diningcode.com/profile.php?rid=lxaf1RI104K4'
+        },
+        '등불회관 봉담점': {
+            priceValue: 7900, priceLabel: '삼겹살 7,900원', priceNote: '150g 기준 · 1인분',
+            source: 'https://polle.com/place/4EpWgi/등불회관'
+        },
+        '와우곱창': {
+            priceValue: 39600, priceLabel: '곱창모듬 39,600원', priceNote: '2인분 주문 기준 · 1인분 환산 19,800원',
+            source: 'https://www.diningcode.com/profile.php?rid=XewuVhKofXeu'
+        },
+        '홍대장소고기집 봉담점': {
+            priceValue: 29500, priceLabel: '홍대장모듬 29,500원부터', priceNote: '공개된 시작 가격 · 구성/시점에 따라 변동',
+            source: 'https://www.daangn.com/kr/local-profile/홍대장소고기집봉담점-f3xyofswpzsu/'
+        },
+        '반티엔야오 카오위 수원점': {
+            priceValue: 43000, priceLabel: '카오위 대표 메뉴 43,000원', priceNote: '생선 한 마리 메뉴 · 2인 공유 기준',
+            source: 'https://www.diningcode.com/profile.php?rid=m1AwxxNNyhna'
+        },
+        '미분당 수원역점': {
+            priceValue: 10000, priceLabel: '차돌박이 쌀국수 10,000원', priceNote: '1인 식사 메뉴 기준',
+            source: 'https://www.tabling.co.kr/place/677ccfe766de5f0698851655'
+        }
+    };
+
+    const PRICE_FILTER_CLASS = 'food-price-filter-hidden';
+
+    function getCardPlaceName(card) {
+        const heading = card.querySelector('.place-name, h3');
+        return String(
+            card.dataset.placeName ||
+            (heading && heading.dataset.ko) ||
+            (heading && heading.textContent) ||
+            ''
+        ).replace(/\s+/g, ' ').trim();
+    }
+
+    function findFoodPrice(placeName) {
+        if (!placeName) return null;
+        if (FOOD_PRICE_DATA[placeName]) return FOOD_PRICE_DATA[placeName];
+        const matchedName = Object.keys(FOOD_PRICE_DATA).find(name =>
+            placeName.includes(name) || name.includes(placeName)
+        );
+        return matchedName ? FOOD_PRICE_DATA[matchedName] : null;
+    }
+
+    function isFoodCard(card, placeName, priceInfo) {
+        if (priceInfo) return true;
+        const category = String(card.dataset.category || card.dataset.categoryEn || '').toLowerCase();
+        if (category === '맛집' || category === 'restaurants' || category === 'food') return true;
+        const categoryBadge = card.querySelector('.badge-tag');
+        const categoryText = categoryBadge ? categoryBadge.textContent : '';
+        return /맛집|restaurant|food/i.test(categoryText) ||
+            /맛집|restaurant|food/i.test(String(card.dataset.subcategory || ''));
+    }
+
+    function addFoodPriceInfo(card, placeName, priceInfo, isFood) {
+        const heading = card.querySelector('.place-name, h3');
+        if (!heading) return;
+        let info = card.querySelector(':scope > .food-price-meta, .food-price-meta');
+        if (!isFood) {
+            if (info) info.remove();
+            return;
+        }
+        if (!info) {
+            info = document.createElement('div');
+            info.className = 'food-price-meta';
+            const description = heading.parentElement && heading.parentElement.querySelector('p.text-sm.text-gray-300.leading-relaxed');
+            if (description) description.insertAdjacentElement('afterend', info);
+            else heading.insertAdjacentElement('afterend', info);
+        }
+        info.replaceChildren();
+
+        const label = document.createElement('span');
+        label.className = 'food-price-label';
+        label.textContent = priceInfo ? `대표 메뉴 ${priceInfo.priceLabel}` : '대표 메뉴 가격 정보 확인 중';
+        info.appendChild(label);
+
+        if (priceInfo && priceInfo.priceNote) {
+            const note = document.createElement('span');
+            note.className = 'food-price-note';
+            note.textContent = priceInfo.priceNote;
+            info.appendChild(note);
+        }
+        if (priceInfo && priceInfo.source) {
+            const source = document.createElement('a');
+            source.className = 'food-price-source';
+            source.href = priceInfo.source;
+            source.target = '_blank';
+            source.rel = 'noopener noreferrer';
+            source.textContent = '가격 출처';
+            source.setAttribute('aria-label', `${placeName} 메뉴 가격 출처 새 창에서 열기`);
+            info.appendChild(source);
+        }
+    }
+
+    function matchesPriceRange(price, range) {
+        const value = Number(price);
+        if (!Number.isFinite(value)) return false;
+        switch (range) {
+            case 'under-10000': return value < 10000;
+            case '10000-20000': return value >= 10000 && value < 20000;
+            case '20000-30000': return value >= 20000 && value < 30000;
+            case 'over-30000': return value >= 30000;
+            default: return true;
+        }
+    }
+
+    function applyFoodPriceFilter() {
+        const target = grid();
+        if (!target) return;
+        const selector = document.getElementById('foodPriceFilter');
+        const selectedRange = selector ? selector.value : 'all';
+
+        Array.from(target.children).forEach(card => {
+            const placeName = getCardPlaceName(card);
+            const priceInfo = findFoodPrice(placeName);
+            const foodCard = isFoodCard(card, placeName, priceInfo);
+            addFoodPriceInfo(card, placeName, priceInfo, foodCard);
+
+            if (!foodCard || selectedRange === 'all') {
+                card.classList.remove(PRICE_FILTER_CLASS);
+                return;
+            }
+            // 실제 가격 자료가 없는 맛집은 임의 가격을 넣지 않고 가격 필터 선택 시 제외합니다.
+            card.classList.toggle(PRICE_FILTER_CLASS, !priceInfo || !matchesPriceRange(priceInfo.priceValue, selectedRange));
+        });
+    }
+
+    const CATEGORY_LABELS = {
+
+        '전체': ['전체', 'all'],
+
+        '맛집': ['맛집', 'restaurant', 'restaurants', 'food'],
+
+        '카페': ['카페', 'cafe', 'cafes'],
+
+        // 화면의 '놀거리/술집' 탭은 놀거리와 술집을 하나의 카테고리로 함께 표시합니다.
+
+        '놀거리': ['놀거리', '놀거리/술집', '술집', 'things to do', 'entertainment', 'pub', 'pubs', 'bar', 'bars', 'play'],
+
+        // 공강/스터디 탭도 별도 분류로 인식해야 다른 카드가 섞여 나오지 않습니다.
+
+        '공강/스터디': ['공강/스터디', '공강', '스터디', 'study', 'study area', 'study space'],
+
+        '편의시설': ['편의시설', 'convenience'],
+
+        '기타': ['기타', 'other']
+
+    };
+
+    let selectedCategory = '전체';
+
+    let adding = false;
+
+
+
+    const grid = () => document.getElementById('placesGrid');
+
+    const template = () => document.getElementById('suwonVerifiedPlacesTemplate');
+
+    const lang = () => document.documentElement.lang === 'en' ? 'en' : 'ko';
+
+
+
+    function canonicalCategory(text) {
+
+        const value = String(text || '').toLocaleLowerCase().replace(/\s+/g, ' ').trim();
+
+        // '맛집 전체'처럼 이름에 '전체'가 붙은 탭이 전체 탭으로 잘못 판정되지 않게
+
+        // 구체적인 카테고리를 먼저 확인하고, 전체는 마지막에 확인합니다.
+
+        const priority = ['맛집', '카페', '공강/스터디', '놀거리', '편의시설', '기타', '전체'];
+
+        for (const ko of priority) {
+
+            const variants = CATEGORY_LABELS[ko] || [];
+
+            if (variants.some(label => value === label || value.includes(label))) return ko;
+
+        }
+
+        return null;
+
+    }
+
+
+
+    function applyCardLanguage() {
+
+        const language = lang();
+
+        document.querySelectorAll('#placesGrid .suwon-place-card [data-ko][data-en]').forEach(node => {
+
+            const next = node.dataset[language];
+
+            if (next && node.textContent !== next) node.textContent = next;
+
+        });
+
+    }
+
+
+
+    function addCards() {
+
+        const target = grid();
+
+        const source = template();
+
+        if (!target || !source || !source.content || adding) return;
+
+        adding = true;
+
+        try {
+
+            source.content.querySelectorAll('.suwon-place-card').forEach(item => {
+
+                const id = item.dataset.placeId;
+
+                if (!id || target.querySelector(`:scope > [data-place-id="${CSS.escape(id)}"]`)) return;
+
+                target.appendChild(item.cloneNode(true));
+
+            });
+
+        } finally {
+
+            adding = false;
+
+        }
+
+        normalizeRequestedPlaceCards();
+
+        applyCardLanguage();
+
+        if (typeof updateReviewTriggers === 'function') updateReviewTriggers();
+
+        filterCards();
+
+    }
+
+
+
+    // Keep these venues in their intended categories only. If the original site data
+    // contains an older duplicate under another category, replace it with the
+    // correctly categorized card from this page's verified-place template.
+    function normalizeRequestedPlaceCards() {
+
+        const target = grid();
+
+        const source = template();
+
+        if (!target || !source || !source.content) return;
+
+        const rules = [
+
+            { id: 'suwon-warrl-mansion', name: '와르르맨숀 수원역점', category: '놀거리/술집', categoryEn: 'Things to do / Pubs' },
+
+            { id: 'suwon-manseokjip', name: '만석집 수원역점', category: '놀거리/술집', categoryEn: 'Things to do / Pubs' },
+
+            { id: 'suwon-janjan', name: '잔잔 수원역점', category: '놀거리/술집', categoryEn: 'Things to do / Pubs' },
+
+            { id: 'suwon-owl-mountain', name: '부엉이산장 수원역점', category: '놀거리/술집', categoryEn: 'Things to do / Pubs' },
+
+            { id: 'suwon-star-five-pc', name: '스타파이브PC 화성봉담점', category: '놀거리/술집', categoryEn: 'Things to do / Pubs' }
+
+        ];
+
+
+
+        rules.forEach(rule => {
+
+            const templateCard = source.content.querySelector(
+
+                '.suwon-place-card[data-place-id="' + rule.id + '"]'
+
+            );
+
+            if (!templateCard) return;
+
+
+
+            templateCard.dataset.category = rule.category;
+
+            templateCard.dataset.categoryEn = rule.categoryEn;
+
+
+
+            const matches = Array.from(target.children).filter(card => {
+
+                const visibleName = (card.dataset.placeName || '').trim();
+
+                const heading = card.querySelector('.place-name');
+
+                const headingName = heading ? heading.textContent.trim() : '';
+
+                const cardText = card.textContent || '';
+
+                return card.dataset.placeId === rule.id ||
+
+                    visibleName === rule.name ||
+
+                    headingName === rule.name ||
+
+                    cardText.includes(rule.name);
+
+            });
+
+
+
+            let keep = matches.find(card =>
+
+                card.dataset.integratedSuwon === 'true' && card.dataset.placeId === rule.id
+
+            );
+
+
+
+            if (!keep) {
+
+                keep = templateCard.cloneNode(true);
+
+                target.appendChild(keep);
+
+            }
+
+
+
+            keep.dataset.category = rule.category;
+
+            keep.dataset.categoryEn = rule.categoryEn;
+
+            keep.dataset.integratedSuwon = 'true';
+
+
+
+            matches.forEach(card => {
+
+                if (card !== keep && card.parentNode === target) card.remove();
+
+            });
+
+        });
+
+    }
+
+
+
+    function filterCards() {
+
+        const target = grid();
+
+        if (!target) return;
+
+        const searchInput = document.getElementById('searchInput');
+
+        const query = String(searchInput && searchInput.value || '').trim().toLocaleLowerCase();
+
+        target.querySelectorAll(':scope > .suwon-place-card[data-integrated-suwon="true"]').forEach(card => {
+
+            const category = canonicalCategory(card.dataset.category || '');
+
+            const text = [card.textContent, card.dataset.placeName, card.dataset.subcategory,
+
+                ...Array.from(card.querySelectorAll('[data-ko],[data-en]')).flatMap(node => [node.dataset.ko || '', node.dataset.en || ''])]
+
+                .join(' ').toLocaleLowerCase();
+
+            const categoryMatch = selectedCategory === '전체' || category === selectedCategory;
+
+            card.classList.toggle('hidden', !(categoryMatch && (!query || text.includes(query))));
+
+        });
+
+
+
+        // Apply price filtering independently so the existing category/search/sort behavior stays intact.
+        applyFoodPriceFilter();
+
+        // Count both the site's original cards and these categorized Suwon Station cards.
+        const visible = Array.from(target.children).filter(card =>
+            !card.classList.contains('hidden') &&
+            !card.classList.contains(PRICE_FILTER_CLASS) &&
+            card.style.display !== 'none'
+        ).length;
+
+        const count = document.getElementById('placeCount');
+
+        if (count) count.textContent = String(visible);
+
+        const empty = document.getElementById('emptyState');
+
+        if (empty) empty.classList.toggle('hidden', visible > 0);
+
+    }
+
+
+
+    function onCategoryClick(event) {
+
+        const tab = event.target.closest && event.target.closest('#categoryContainer button, #categoryContainer [role="button"], #categoryContainer > *');
+
+        if (!tab) return;
+
+        const text = [tab.textContent, tab.getAttribute('aria-label'), tab.dataset.category, tab.dataset.filter]
+
+            .filter(Boolean).join(' ');
+
+        const onclickCode = tab.getAttribute('onclick') || '';
+
+        const idMatch = onclickCode.match(/selectCategory\(['"]([^'"]+)['"]\)/);
+
+        const categoryById = {
+
+            all: '전체',
+
+            food: '맛집',
+
+            cafe: '카페',
+
+            play: '놀거리',
+
+            study: '공강/스터디'
+
+        };
+
+        const category = canonicalCategory(text) || (idMatch ? categoryById[idMatch[1]] : null);
+
+        // 알 수 없는 탭에서는 잘못된 카드가 노출되지 않도록 통합 카드를 숨깁니다.
+
+        selectedCategory = category || '__no_matching_category__';
+
+        window.setTimeout(filterCards, 0);
+
+    }
+
+
+
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const search = document.getElementById('searchInput');
+        if (search) search.addEventListener('input', filterCards);
+
+        const foodPriceFilter = document.getElementById('foodPriceFilter');
+        if (foodPriceFilter) foodPriceFilter.addEventListener('change', filterCards);
+
+        document.addEventListener('click', onCategoryClick, true);
+
+
+
+        const languageSelect = document.getElementById('languageSelect');
+
+        if (languageSelect) languageSelect.addEventListener('change', function () {
+
+            window.setTimeout(function () { applyCardLanguage(); filterCards(); }, 0);
+
+        });
+
+
+
+        addCards();
+
+        const target = grid();
+
+        if (target) {
+
+            // Watch only direct children to avoid loops from the review/detail buttons added inside cards.
+
+            const observer = new MutationObserver(function () {
+
+                addCards();
+
+                if (typeof updateReviewTriggers === 'function') updateReviewTriggers();
+
+                filterCards();
+
+            });
+
+            observer.observe(target, { childList: true });
+
+        }
+
+        window.setTimeout(addCards, 200);
+
+        window.setTimeout(filterCards, 300);
+
+    });
+
+})();
+
+</script>
+
+
+
+</body>
+
+
+
+</html>  
